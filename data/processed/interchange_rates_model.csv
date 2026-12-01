@@ -1,0 +1,5 @@
+card_origin,card_type,effective_if_rate_cp,annualised_value_bn
+Domestic,Credit,0.004988426641406229,141.772156
+Domestic,Debit & prepaid,0.000882906729142622,416.72352
+International,Credit,0.01825470270794625,7.257308
+International,Debit & prepaid,0.01663847478016975,4.814624

@@ -1,0 +1,292 @@
+/// Semantic model "RBA cafe card cost" (Power BI Service, TMDL view).
+/// Clean copy of the definition applied in the browser: lineage tags and service annotations removed.
+/// Public RBA data only (Conclusions Paper March 2026; tables C1.1, C2.1, C10, C12). Not KPay data.
+/// Model constants: SR = 0.00098281727869 (wholesale saving rate on the base card mix), MSF = 1.4% single-rate plan, average ticket A$20.
+/// To rebuild: open a semantic model in Power BI, TMDL view, paste this script and Apply.
+
+createOrReplace
+
+	table Scenarios
+
+		column scenario_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: scenario_id
+
+		column is_core_27
+			dataType: string
+			summarizeBy: none
+			sourceColumn: is_core_27
+
+		column 'Surcharge before'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: surcharge_label
+			sortByColumn: surcharge_level
+
+		column 'Annual turnover'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: turnover_label
+			sortByColumn: turnover_level
+
+		column 'Card share of sales'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: card_label
+			sortByColumn: card_level
+
+		column 'Saving passed on'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: pass_label
+			sortByColumn: pass_level
+
+		column surcharge_level
+			isHidden
+			dataType: int64
+			formatString: 0
+			summarizeBy: none
+			sourceColumn: surcharge_level
+
+		column turnover_level
+			isHidden
+			dataType: int64
+			formatString: 0
+			summarizeBy: none
+			sourceColumn: turnover_level
+
+		column card_level
+			isHidden
+			dataType: int64
+			formatString: 0
+			summarizeBy: none
+			sourceColumn: card_level
+
+		column pass_level
+			isHidden
+			dataType: int64
+			formatString: 0
+			summarizeBy: none
+			sourceColumn: pass_level
+
+		column turnover
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: turnover
+			formatString: \A\$#,0
+
+		column card_share
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: card_share
+			formatString: 0%
+
+		column pass_through
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pass_through
+			formatString: 0%
+
+		column surcharge
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: surcharge
+			formatString: 0.0%
+
+		column card_sales
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: card_sales
+			formatString: \A\$#,0
+
+		column msf_before
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: msf_before
+			formatString: 0.000%
+
+		column msf_after
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: msf_after
+			formatString: 0.000%
+
+		column net_card_cost_before
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: net_card_cost_before
+			formatString: \A\$#,0
+
+		column net_card_cost_after
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: net_card_cost_after
+			formatString: \A\$#,0
+
+		column net_change_annual
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: net_change_annual
+			formatString: \A\$#,0
+
+		column price_change_required
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: price_change_required
+			formatString: 0.00%
+
+		column change_per_card_order
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: change_per_card_order
+			formatString: \A\$#,0.00
+
+		column interchange_saving_passed
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: interchange_saving_passed
+			formatString: \A\$#,0
+
+		column surcharge_revenue_lost
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: surcharge_revenue_lost
+			formatString: \A\$#,0
+
+		measure 'Net annual change' = SUM ( Scenarios[net_change_annual] )
+			formatString: \A\$#,0
+			displayFolder: KPIs
+
+		measure 'Price rise needed' = DIVIDE ( SUM ( Scenarios[net_change_annual] ), SUMX ( Scenarios, Scenarios[turnover] * ( 1 - Scenarios[card_share] * Scenarios[msf_after] ) ) )
+			formatString: 0.00%
+			displayFolder: KPIs
+
+		measure 'Change per card order' = DIVIDE ( SUM ( Scenarios[net_change_annual] ), SUM ( Scenarios[card_sales] ) / 20 )
+			formatString: \A\$#,0.00
+			displayFolder: KPIs
+
+		measure 'Interchange saving passed on' = SUM ( Scenarios[interchange_saving_passed] )
+			formatString: \A\$#,0
+			displayFolder: KPIs
+
+		measure 'Surcharge revenue lost' = SUM ( Scenarios[surcharge_revenue_lost] )
+			formatString: \A\$#,0
+			displayFolder: KPIs
+
+		measure 'Selected scenario' = SELECTEDVALUE ( Scenarios[scenario_id], "Pick one value in each slicer" )
+			displayFolder: KPIs
+
+		measure 'Net annual change label' = FORMAT ( [Net annual change], "\A\$#,0" )
+			displayFolder: KPIs
+
+		partition Scenarios = m
+			mode: import
+			source = let SR = 0.00098281727869, MSF = 0.014, Ticket = 20, S = {{0,"No surcharge"},{0.01,"1.0% surcharge"},{0.015,"1.5% surcharge"}}, T = {{250000,"Small (A$250k)"},{500000,"Typical (A$500k)"},{1000000,"Busy (A$1m)"}}, C = {{0.8,"80% card"},{0.9,"90% card"},{0.95,"95% card"}}, P = {{0,"0% passed on"},{0.5,"50% passed on"},{1,"100% passed on"}}, Rows = List.Combine(List.Transform({0..2}, (i) => List.Combine(List.Transform({0..2}, (j) => List.Combine(List.Transform({0..2}, (k) => List.Transform({0..2}, (m) => let s = S{i}{0}, t = T{j}{0}, c = C{k}{0}, p = P{m}{0}, cs = t*c, after = MSF - p*SR, net = cs*after - (cs*MSF - cs*s) in {"S" & Text.From(i+1) & "-T" & Text.From(j+1) & "-C" & Text.From(k+1) & "-P" & Text.From(m+1), if i = 1 then "Yes" else "No", S{i}{1}, T{j}{1}, C{k}{1}, P{m}{1}, i+1, j+1, k+1, m+1, t, c, p, s, cs, MSF, after, cs*MSF - cs*s, cs*after, net, net/(t*(1 - c*after)), net/(cs/Ticket), cs*p*SR, cs*s}))))))), Result = #table(type table [scenario_id = text, is_core_27 = text, surcharge_label = text, turnover_label = text, card_label = text, pass_label = text, surcharge_level = Int64.Type, turnover_level = Int64.Type, card_level = Int64.Type, pass_level = Int64.Type, turnover = number, card_share = number, pass_through = number, surcharge = number, card_sales = number, msf_before = number, msf_after = number, net_card_cost_before = number, net_card_cost_after = number, net_change_annual = number, price_change_required = number, change_per_card_order = number, interchange_saving_passed = number, surcharge_revenue_lost = number], Rows) in Result
+
+	table Acquirers
+
+		column 'Acquirer'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: acquirer
+
+		column 'Small-merchant fee'
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: msf_small_total
+			formatString: 0.00%
+
+		column 'Median of 12 acquirers'
+			dataType: double
+			summarizeBy: average
+			sourceColumn: median_small
+			formatString: 0.000%
+
+		column 'Single-rate plan assumed'
+			dataType: double
+			summarizeBy: average
+			sourceColumn: single_rate_avg_rba
+			formatString: 0.00%
+
+		partition Acquirers = m
+			mode: import
+			source = let Result = #table(type table [acquirer = text, msf_small_total = number, median_small = number, single_rate_avg_rba = number], List.Transform({{"Square",0.0147},{"Worldpay",0.0146},{"Checkout.com",0.0138},{"Adyen",0.0116},{"Stripe",0.0116},{"Tyro",0.0108},{"ANZ Worldline",0.0097},{"Windcave",0.0091},{"Fiserv (First Data)",0.009},{"NAB",0.0087},{"CommBank",0.0086},{"Westpac",0.0079}}, (r) => {r{0}, r{1}, 0.01025, 0.014})) in Result
+
+	table CardMix
+
+		column month
+			dataType: dateTime
+			formatString: Long Date
+			summarizeBy: none
+			sourceColumn: month
+
+			variation Variation
+				isDefault
+				relationship: ea91a205-cfda-4c4c-9157-78c6f5963df2
+				defaultHierarchy: LocalDateTable_1afb9a3a-09a2-4987-8d80-a046b441d454.'Date Hierarchy'
+
+		column 'Debit share (monthly)'
+			dataType: double
+			summarizeBy: average
+			sourceColumn: debit_share_value
+			formatString: 0.0%
+
+		column 'Debit share (12-month average)'
+			dataType: double
+			summarizeBy: average
+			sourceColumn: debit_share_value_ma12
+			formatString: 0.0%
+
+		partition CardMix = m
+			mode: import
+			source = let ds = {30.4583,29.1814,29.4532,30.991,31.3848,30.9732,29.3743,30.3482,30.6649,30.0568,28.7769,29.2296,30.644,29.1882,29.8024,31.59,30.8035,31.9535,29.6526,28.8349,30.5284,29.675,29.611,30.7545,29.6043,29.9888,31.6228,29.8919,30.842,31.8864,29.4295,30.6652,31.6119,30.2481,30.1578,32.2895,30.7078,31.7381,31.9806,30.997,33.8777,32.5143,30.6348,30.8715,33.545,29.7977,30.7892,32.1643,31.7016,32.7998,31.6274,31.9001,34.6811,32.3861,31.2288,32.2643,32.4583,31.1793,32.1955,31.953,32.6487,34.0699,32.0303,32.5817,35.1445,33.6391,32.2027,34.1515,33.2702,33.6663,32.5238,34.0042,35.7914,33.8842,34.3864,35.874,37.3137,37.3759,34.8303,35.584,36.8659,37.4494,34.5094,36.1703,37.0666,36.2895,37.1536,35.8912,37.6394,38.5224,35.5336,35.3069,37.6532,36.6615,35.4108,38.1652,37.0492,37.6522,38.8856,36.6217,39.1953,39.8177,37.488,37.4044,39.8334,37.1231,37.406,40.4034,38.6832,39.4076,39.8001,38.9987,41.8533,40.5833,38.4344,40.3408,39.8611,38.8526,39.8876,40.4897,41.5894,42.7714,40.1728,40.9472,43.2695,42.2678,40.3262,42.6764,40.2904,40.4633,41.8275,41.3561,43.5349,41.6446,41.6891,42.3945,43.1717,42.9584,41.2331,41.9224,42.7249,42.257,41.139,43.2237,44.6888,42.424,43.0015,44.162,43.5799,44.8395,42.4002,42.144,43.4644,43.7469,41.5435,44.571,44.9605,44.0637,44.771,43.6546,45.6438,46.6705,42.6323,44.4187,45.2731,43.4512,43.7099,47.0734,45.1387,45.481,45.4823,44.881,47.1924,46.1791,44.785,44.7309,47.4369,44.3111,45.1036,47.5353,47.3482,47.5953,46.6711,46.7893,49.0949,47.5671,46.7084,47.9063,47.535,47.0488,47.5989,48.8998,49.0518,49.7931,48.0539,48.7482,50.5134,49.9163,48.7563,49.7335,49.5536,49.058,50.0456,50.7167,51.8645,50.6171,50.5718,50.8505,51.513,51.4135,50.5455,52.7112,56.2026,57.9352,55.7455,58.9553,58.4404,57.3936,57.3198,56.1469,56.9574,58.2922,56.4663,55.731,56.7943,56.1567,55.5799,58.9955,58.719,58.8335,59.0629,57.3958,58.6662,59.3691,57.7012,57.673,58.5557,57.0281,56.5681,59.1976,57.8081,57.9839,58.0237,57.4323,58.907,58.764,57.1488,57.3773,58.8856,57.1214,56.9844,59.0132,58.4365,58.7034,58.4283,57.8986,59.5857,58.5866,57.5995,58.7514,58.3874,57.802,57.7311,59.0108,59.1268,58.9941,58.8113,58.4012,59.1861,59.2707,57.796,58.0065,58.7242,57.8991,57.276,59.0832,58.776,58.6703,59.1456,58.8661,60.1914,60.0074,58.7631,58.6767,59.9857,58.9077,58.1726,60.1524,59.6849,59.4241}, ma = {30.4583,29.8199,29.6976,30.021,30.2937,30.407,30.2594,30.2705,30.3144,30.2886,30.1512,30.0744,30.0898,30.0904,30.1195,30.1694,30.121,30.2027,30.2259,30.0998,30.0884,30.0566,30.1261,30.2532,30.1665,30.2332,30.3849,30.2434,30.2466,30.241,30.2224,30.375,30.4653,30.513,30.5586,30.6865,30.7785,30.9243,30.9541,31.0462,31.2991,31.3515,31.4519,31.4691,31.6302,31.5927,31.6453,31.6348,31.7177,31.8061,31.7767,31.8519,31.9189,31.9082,31.9577,32.0738,31.9832,32.0983,32.2155,32.1979,32.2769,32.3827,32.4163,32.4731,32.5117,32.6161,32.6973,32.8545,32.9222,33.1294,33.1568,33.3277,33.5896,33.5742,33.7705,34.0449,34.2256,34.537,34.756,34.8754,35.175,35.4903,35.6557,35.8362,35.9425,36.1429,36.3735,36.375,36.4021,36.4977,36.5563,36.5332,36.5988,36.5331,36.6082,36.7745,36.773,36.8866,37.0309,37.0918,37.2215,37.3294,37.4923,37.6671,37.8487,37.8872,38.0535,38.24,38.3762,38.5225,38.5987,38.7968,39.0183,39.0821,39.1609,39.4056,39.4079,39.5521,39.7589,39.766,40.0082,40.2885,40.3196,40.482,40.6,40.7404,40.898,41.0927,41.1284,41.2626,41.4243,41.4965,41.6586,41.5647,41.6911,41.8117,41.8035,41.8611,41.9367,41.8738,42.0767,42.2262,42.1688,42.3244,42.4206,42.4855,42.5949,42.7422,42.7762,42.933,43.0302,43.0487,43.1103,43.2345,43.2682,43.3805,43.4031,43.5398,43.6872,43.6449,43.8169,43.9695,43.9889,44.1784,44.3291,44.3045,44.485,44.6935,44.7084,44.8265,44.8858,44.988,45.117,45.0761,45.2555,45.2815,45.4618,45.5334,45.6496,45.6881,45.8722,46.0484,46.1475,46.3065,46.465,46.5807,46.741,47.0056,47.0138,47.2419,47.4499,47.5636,47.7056,47.8887,48.0039,48.1672,48.2854,48.4812,48.6518,48.8041,48.9723,49.1397,49.3436,49.495,49.7294,49.7981,50.0079,50.1831,50.2664,50.3912,50.5403,50.7884,51.3425,52.0823,52.5573,53.2438,53.7918,54.3565,54.9188,55.3602,55.8139,56.3871,56.8805,57.1322,57.1815,57.0333,57.0195,57.0228,57.046,57.166,57.3113,57.4154,57.5578,57.6475,57.7504,57.9123,58.059,58.1317,58.214,58.2308,58.1549,58.0841,57.9975,58.0006,58.0207,57.9702,57.9242,57.8996,57.927,57.9348,57.9695,57.9542,58.0065,58.0665,58.1002,58.1391,58.1956,58.1808,58.2184,58.3329,58.2914,58.3481,58.4103,58.4101,58.4676,58.4919,58.5238,58.5657,58.5324,58.5894,58.6058,58.5437,58.5717,58.5798,58.5419,58.5479,58.5187,58.4917,58.5196,58.5583,58.6421,58.7035,58.7841,58.8399,58.9451,59.0291,59.1038,59.1929,59.2687,59.3315}, Rows = List.Transform({0..List.Count(ds)-1}, (i) => {Date.EndOfMonth(Date.AddMonths(#date(2002,8,1), i)), ds{i}/100, ma{i}/100}), Result = #table(type table [month = date, debit_share_value = number, debit_share_value_ma12 = number], Rows) in Result
+
+	table Tornado
+
+		column swing_rank
+			isHidden
+			dataType: int64
+			formatString: 0
+			summarizeBy: none
+			sourceColumn: swing_rank
+
+		column 'Input'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: parameter
+			sortByColumn: swing_rank
+
+		column base_net_change
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: base_net_change
+			formatString: \A\$#,0
+
+		column delta_low
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: delta_low
+			formatString: \A\$#,0
+
+		column delta_high
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: delta_high
+			formatString: \A\$#,0
+
+		column swing
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: swing
+			formatString: \A\$#,0
+
+		measure 'Low case' = SUM ( Tornado[delta_low] )
+			formatString: \A\$#,0
+
+		measure 'High case' = SUM ( Tornado[delta_high] )
+			formatString: \A\$#,0
+
+		partition Tornado = m
+			mode: import
+			source = let Result = #table(type table [swing_rank = Int64.Type, parameter = text, base_net_change = number, delta_low = number, delta_high = number, swing = number], {{1,"Surcharge previously charged",4278.87,-4500,2250,6750},{2,"Annual turnover",4278.87,-2139.43,4278.87,6418.3},{3,"Card share of sales",4278.87,-475.43,237.715,713.144},{4,"Pass-through of interchange saving",4278.87,221.134,-221.134,442.268},{5,"Interchange before: domestic credit",4278.87,30.1954,-251.298,281.493},{6,"Card mix: foreign-issued share",4278.87,38.0886,-116.016,154.105},{7,"Card mix: domestic credit share",4278.87,28.572,-35.4057,63.9776},{8,"Interchange before: domestic debit",4278.87,0,-53.7203,53.7203},{9,"Interchange before: foreign-issued",4278.87,10.4031,-6.63325,17.0364},{10,"MSF before reform",4278.87,0,0,0},{11,"Average ticket",4278.87,0,0,0}}) in Result

@@ -1,0 +1,275 @@
+C12 Interchange Fees,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Title,"Interchange fees for:
+eftpos
+domestic cards
+debit and prepaid 
+Total","Transaction value for:
+eftpos
+domestic cards
+debit and prepaid 
+Total","Transaction number for:
+eftpos
+domestic cards
+debit and prepaid 
+Total","Interchange fees for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-present","Transaction value for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-present","Transaction number for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-present","Interchange fees for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-present 
+of which: tokenised","Transaction value for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-present 
+of which: tokenised","Transaction number for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-present 
+of which: tokenised","Interchange fees for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-not-present","Transaction value for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-not-present","Transaction number for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-not-present","Interchange fees for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-not-present 
+of which: tokenised","Transaction value for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-not-present 
+of which: tokenised","Transaction number for:
+eftpos
+domestic cards
+debit and prepaid 
+of which: card-not-present 
+of which: tokenised","Interchange fees for:
+eftpos
+domestic cards
+credit 
+Total","Transaction value for:
+eftpos
+domestic cards
+credit 
+Total","Transaction number for:
+eftpos
+domestic cards
+credit 
+Total","Interchange fees for:
+eftpos
+domestic cards
+credit 
+of which: card-present","Transaction value for:
+eftpos
+domestic cards
+credit 
+of which: card-present","Transaction number for:
+eftpos
+domestic cards
+credit 
+of which: card-present","Interchange fees for:
+eftpos
+domestic cards
+credit 
+of which: card-present 
+of which: tokenised","Transaction value for:
+eftpos
+domestic cards
+credit 
+of which: card-present 
+of which: tokenised","Transaction number for:
+eftpos
+domestic cards
+credit 
+of which: card-present 
+of which: tokenised","Interchange fees for:
+eftpos
+domestic cards
+credit 
+of which: card-not-present","Transaction value for:
+eftpos
+domestic cards
+credit 
+of which: card-not-present","Transaction number for:
+eftpos
+domestic cards
+credit 
+of which: card-not-present","Interchange fees for:
+eftpos
+domestic cards
+credit 
+of which: card-not-present 
+of which: tokenised","Transaction value for:
+eftpos
+domestic cards
+credit 
+of which: card-not-present 
+of which: tokenised","Transaction number for:
+eftpos
+domestic cards
+credit 
+of which: card-not-present 
+of which: tokenised","Interchange fees for:
+eftpos
+international cards
+debit and prepaid 
+Total","Transaction value for:
+eftpos
+international cards
+debit and prepaid 
+Total","Transaction number for:
+eftpos
+international cards
+debit and prepaid 
+Total","Interchange fees for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-present","Transaction value for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-present","Transaction number for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-present","Interchange fees for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-present 
+of which: tokenised","Transaction value for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-present 
+of which: tokenised","Transaction number for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-present 
+of which: tokenised","Interchange fees for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-not-present","Transaction value for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-not-present","Transaction number for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-not-present","Interchange fees for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-not-present 
+of which: tokenised","Transaction value for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-not-present 
+of which: tokenised","Transaction number for:
+eftpos
+international cards
+debit and prepaid 
+of which: card-not-present 
+of which: tokenised","Interchange fees for:
+eftpos
+international cards
+credit 
+Total","Transaction value for:
+eftpos
+international cards
+credit 
+Total","Transaction number for:
+eftpos
+international cards
+credit 
+Total","Interchange fees for:
+eftpos
+international cards
+credit 
+of which: card-present","Transaction value for:
+eftpos
+international cards
+credit 
+of which: card-present","Transaction number for:
+eftpos
+international cards
+credit 
+of which: card-present","Interchange fees for:
+eftpos
+international cards
+credit 
+of which: card-present 
+of which: tokenised","Transaction value for:
+eftpos
+international cards
+credit 
+of which: card-present 
+of which: tokenised","Transaction number for:
+eftpos
+international cards
+credit 
+of which: card-present 
+of which: tokenised","Interchange fees for:
+eftpos
+international cards
+credit 
+of which: card-not-present","Transaction value for:
+eftpos
+international cards
+credit 
+of which: card-not-present","Transaction number for:
+eftpos
+international cards
+credit 
+of which: card-not-present","Interchange fees for:
+eftpos
+international cards
+credit 
+of which: card-not-present 
+of which: tokenised","Transaction value for:
+eftpos
+international cards
+credit 
+of which: card-not-present 
+of which: tokenised","Transaction number for:
+eftpos
+international cards
+credit 
+of which: card-not-present 
+of which: tokenised"
+Description,"Total interchange fees charged by the card network on transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged on card-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of card-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of card-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged on tokenised card-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of tokenised 
+card-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of tokenised card-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged on card-not-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of card-not-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of card-not-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged on tokenised card-not-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of tokenised card-not-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of tokenised card-not-present transactions acquired in Australia using domestic-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged by the card network on transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total value of transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total number of transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total interchange fees charged on card-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total value of card-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total number of card-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total interchange fees charged on tokenised card-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total value of tokenised card-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total number of tokenised card-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total interchange fees charged on card-not-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total value of card-not-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total number of card-not-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total interchange fees charged on tokenised card-not-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total value of tokenised card-not-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total number of tokenised card-not-present transactions acquired in Australia using domestic-issued credit cards; for series breaks, see 'Series breaks'","Total interchange fees charged by the card network on transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged on card-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of card-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of card-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged on tokenised card-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of tokenised card-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of tokenised card-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged on card-not-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of card-not-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of card-not-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged on tokenised card-not-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total value of tokenised card-not-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total number of tokenised card-not-present transactions acquired in Australia using foreign-issued debit and prepaid cards; for series breaks, see 'Series breaks'","Total interchange fees charged by the card network on transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total value of transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total number of transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total interchange fees charged on card-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total value of card-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total number of card-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total interchange fees charged on tokenised card-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total value of tokenised card-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total number of tokenised card-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total interchange fees charged on card-not-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total value of card-not-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total number of card-not-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total interchange fees charged on tokenised card-not-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total value of tokenised card-not-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'","Total number of tokenised card-not-present transactions acquired in Australia using foreign-issued credit cards; for series breaks, see 'Series breaks'"
+Frequency,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly,Quarterly
+Type,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original,Original
+Units,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000,$ thousand,$ thousand,000
+Source,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA,RBA
+Publication date,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16,2026-11-16
+Series ID,CICEDD,CTVEDD,CTNEDD,CICEDDCP,CTVEDDCP,CTNEDDCP,CICEDDCPT,CTVEDDCPT,CTNEDDCPT,CICEDDCNP,CTVEDDCNP,CTNEDDCNP,CICEDDCNPT,CTVEDDCNPT,CTNEDDCNPT,CICEDC,CTVEDC,CTNEDC,CICEDCCP,CTVEDCCP,CTNEDCCP,CICEDCCPT,CTVEDCCPT,CTNEDCCPT,CICEDCCNP,CTVEDCCNP,CTNEDCCNP,CICEDCCNPT,CTVEDCCNPT,CTNEDCCNPT,CICEID,CTVEID,CTNEID,CICEIDCP,CTVEIDCP,CTNEIDCP,CICEIDCPT,CTVEIDCPT,CTNEIDCPT,CICEIDCNP,CTVEIDCNP,CTNEIDCNP,CICEIDCNPT,CTVEIDCNPT,CTNEIDCNPT,CICEIC,CTVEIC,CTNEIC,CICEICCP,CTVEICCP,CTNEICCP,CICEICCPT,CTVEICCPT,CTNEICCPT,CICEICCNP,CTVEICCNP,CTNEICCNP,CICEICCNPT,CTVEICCNPT,CTNEICCNPT
+2026-09-30,24951.0,48892643,895664.0,20045.0,36602443,740945.0,9706.0,12755739,337539.0,4906.0,12290199,154719.0,237.0,564913.0,9884.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,6 @@
+rba.duckdb
+rba.duckdb.wal
+__pycache__/
+*.pyc
+.DS_Store
+~$*.xlsx

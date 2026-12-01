@@ -1,0 +1,2 @@
+from_month,to_month,mix_domestic_debit,mix_domestic_credit,mix_foreign,avg_ticket_debit,avg_ticket_credit,acquired_value_12m_m
+2025-10-31,2026-09-30,0.5968927488246716,0.37086277843414645,0.03224447274118197,54.941148904596396,120.98544993197693,1083909.8

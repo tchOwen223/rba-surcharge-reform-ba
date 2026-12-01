@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Memo: how an SME payments provider should respond to the card surcharge ban</title><style>
+@page { size: A4; margin: 12mm 14mm 13mm 14mm;
+  @bottom-left { content: "Owen Tsai · RBA card surcharge reform: a business analysis case study · Public RBA data only. Not KPay data. Not affiliated with KPay or the RBA."; font: 6.8pt Inter, sans-serif; color: #6b6b6b; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 6.8pt Inter, sans-serif; color: #6b6b6b; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 8.5pt/1.4 Inter, "DejaVu Sans", sans-serif; color: #1d1d1f; }
+h1, h2, h3 { font-family: "Inter Display", Inter, sans-serif; color: #14213d; margin: 0; line-height: 1.15; }
+h1 { font-size: 19pt; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 11.5pt; font-weight: 700; margin: 10pt 0 4pt; padding-top: 4.5pt; border-top: 1.2pt solid #14213d; }
+h3 { font-size: 9.5pt; font-weight: 700; margin: 7pt 0 2pt; }
+p { margin: 0 0 4pt; } ul { margin: 0 0 4pt; padding-left: 12pt; } li { margin: 0 0 2pt; }
+.kicker { font: 600 7.5pt Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #c2571f; margin-bottom: 4pt; }
+.sub { font-size: 10pt; color: #3a3a3c; margin: 4pt 0 6pt; }
+.note { font-size: 7.8pt; color: #55555a; border-left: 2pt solid #c2571f; padding: 2pt 0 2pt 6pt; margin: 6pt 0; }
+code { font: 7.8pt "DejaVu Sans Mono", monospace; background: #f1efe9; padding: 0 2pt; border-radius: 2pt; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 2pt 0 6pt; font-size: 7.1pt; line-height: 1.3; }
+th { text-align: left; font-weight: 700; color: #14213d; border-bottom: 1pt solid #14213d; padding: 2pt 3.5pt; vertical-align: bottom; }
+td { border-bottom: .5pt solid #d6d3cc; padding: 2.2pt 3.5pt; vertical-align: top; overflow-wrap: anywhere; }
+tr { break-inside: avoid; }
+td code { font-size: 6.6pt; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 6pt 0 4pt; }
+.kpi { border: .8pt solid #d6d3cc; border-top: 2.4pt solid #c2571f; padding: 5pt 6pt; border-radius: 2pt; }
+.kpi b { display: block; font: 800 15pt "Inter Display", Inter, sans-serif; color: #14213d; }
+.kpi span { font-size: 7.4pt; color: #3a3a3c; line-height: 1.3; display: block; }
+.page { break-before: page; }
+.figs { display: grid; grid-template-columns: 1fr; gap: 5pt; justify-items: center; }
+.figs img { width: 100%; border: .5pt solid #e4e1da; }
+.figs img.narrow { width: 70%; }
+.meta { font-size: 8pt; color: #3a3a3c; margin: 6pt 0 2pt; display: grid; gap: 1pt; }
+.memo h2 { font-size: 10pt; margin: 7pt 0 2.5pt; padding-top: 3.5pt; }
+.memo p, .memo li { font-size: 8.6pt; line-height: 1.4; }
+.memo li { margin-bottom: 1.6pt; }
+.memo h1 { font-size: 15pt; }
+.memo .meta { font-size: 7.8pt; }
+</style></head><body class="memo"><div class="kicker">Recommendation memo</div><h1>How an SME payments provider should respond to the card surcharge ban</h1>
+<div class="meta"><div><b>To:</b> Sales and partnership leads, SME payments provider (written with KPay Australia in mind)</div><div><b>From:</b> Owen Tsai, Business Analyst portfolio project</div><div><b>Date:</b> 1 December 2026</div><div><b>Data:</b> Public RBA data only (Conclusions Paper, March 2026; statistical tables C1.1, C2.1, C3, C10, C12 to September 2026). No KPay data is used.</div></div>
+
+<h2>Answer in one line</h2>
+<p>Small merchants that used to add a 1% card surcharge now pay more for card acceptance in all 27 scenarios tested, about A$4,300 a year for the illustrative merchant in this memo, because the surcharge revenue they lost is about ten times the full interchange saving they can gain; the best sales opening is a plan and pricing review, which is worth 3.8 times the reform saving (2.5 times if the merchant's 1.4% includes GST).</p>
+<h2>Three numbers</h2>
+<ul><li><b>A$4,279 a year (+0.87% on prices).</b> Illustrative merchant, modelled on a Sydney café: A$500k turnover, 90% card, 1.4% single-rate plan, 1% surcharge before 1 Oct 2026, half of the interchange saving passed on. It loses A$4,500 of surcharge revenue and gains A$221 of lower fees. Keeping profit unchanged needs a 0.87% price rise, about 17 cents on a A$20 order. Across the 27 core scenarios the change is A$1,803 to A$9,500 a year.</li><li><b>0.10 percentage points.</b> The wholesale (interchange) saving on this merchant's card mix (59.7% debit, 37.1% credit, 3.2% foreign cards) is 0.098pp of card sales, or A$442 a year if fully passed on. If the merchant paid close to the old caps, the saving rises to 0.23pp (A$1,052). Debit saves nothing in the base case, because the average debit rate (0.09%) is already below the new 0.16% cap; the saving comes from credit (cap 0.8% to 0.3%) and foreign cards (new 1.0% cap from 1 Apr 2027).</li><li><b>0.68 percentage points.</b> Small-merchant fees across 12 large acquirers range from 0.79% to 1.47% (median 1.03%, RBA C10, Sep-2026 quarter). Moving the illustrative merchant from a 1.4% plan to the median saves A$1,688 a year, 3.8 times the reform saving. C10 fees exclude GST and terminal hire, so the 1.4% is taken as excluding GST, in line with Checkout.com, Worldpay and Square (1.38% to 1.47%). If the merchant's 1.4% includes GST, the saving is about A$1,115 (2.5 times).</li></ul>
+<h2>Three recommendations</h2>
+<ul><li><b>Lead with a "surcharge-to-price" conversation for merchants that surcharged.</b> Give sales reps a one-screen calculator (turnover, card share, old surcharge) that shows the annual change and the menu price rise needed. Merchants feel this cost now, and a rep who explains it first earns the conversation.</li><li><b>Prioritise three segments:</b> (a) card-heavy hospitality merchants that surcharged (largest cost increase, most urgent); (b) small merchants on single-rate plans with the largest estimated annual saving after all costs (fee basis, terminal and switching costs); (c) tourist-area merchants, where the new foreign-card cap from 1 Apr 2027 adds savings worth showing.</li><li><b>Turn the new transparency rules into a selling point.</b> Large acquirers publish their small-merchant fees from 30 Oct 2026 (the RBA republishes them in Statistical Table C10), pass-through from 30 Jan 2027, and statements show domestic vs foreign and card-present vs online from 1 Apr 2027. Propose a defined, auditable pass-through policy (agreed with finance and the acquiring partner first), add a "savings passed on" line to the statement, and use the published RBA benchmark in pitches.</li></ul>
+<h2>Limitations</h2>
+<ul><li>All amounts exclude GST. The model leaves out the fee the merchant paid on the surcharge itself (about A$63 a year), so the true change in the base case is slightly smaller (A$4,216).</li><li>"Before" interchange rates are network averages across all merchants, so the base case understates savings for small merchants; the high case uses the old caps.</li><li>Annual steady state with all caps in force; no change in customer behaviour or card mix after surcharges end.</li><li>Consumer cards only; commercial credit (cap stays 0.8%) and American Express are excluded, and C12's domestic credit rates do not separate consumer and commercial cards, so they are proxies. Debit is modelled as a percentage of value, a simplification: some debit transactions (for example fixed-cents pricing) sit above the new cap.</li><li>C12 and C10 have one quarter of data so far (Jul-Sep 2026). Re-run the pipeline when new quarters are published.</li><li>Surcharge level (0%, 1%, 1.5%) and pass-through are assumptions; these sources do not give a representative pre-ban surcharge rate for Sydney cafés. 85% of small merchants did not surcharge, and for them the reform is a small saving (A$0 to A$934 a year in the scenarios).</li></ul></body></html>

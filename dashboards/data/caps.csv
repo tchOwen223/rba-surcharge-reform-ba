@@ -1,0 +1,4 @@
+card_group,if_before_cp,new_cap,old_cap,cap_from
+Domestic debit,0.000882906729142622,0.0016,0.002,2026-10-01
+Domestic consumer credit,0.004988426641406229,0.003,0.008,2026-10-01
+Foreign-issued,0.01761010582233233,0.01,,2027-04-01

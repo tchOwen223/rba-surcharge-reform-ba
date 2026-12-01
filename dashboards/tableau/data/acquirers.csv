@@ -1,0 +1,13 @@
+acquirer,legal_name,small_merchant_fee,median_of_12,plan_rate
+Square,Square AU Pty Ltd,0.0147,0.01025,0.014
+Worldpay,Worldpay Pty Ltd,0.0146,0.01025,0.014
+Checkout.com,Checkout.com Australia Pty Ltd,0.0138,0.01025,0.014
+Adyen,Adyen Australia Pty Limited,0.0116,0.01025,0.014
+Stripe,Stripe Payments Australia Pty Ltd,0.0116,0.01025,0.014
+Tyro,Tyro Payments Limited,0.0108,0.01025,0.014
+ANZ Worldline,ANZ Worldline Australia Pty Ltd,0.0097,0.01025,0.014
+Windcave,Windcave Pty Limited,0.0091,0.01025,0.014
+Fiserv (First Data),First Data Merchant Solutions Australia Pty Ltd (Fiserv),0.009,0.01025,0.014
+NAB,National Australia Bank Limited,0.0087,0.01025,0.014
+CommBank,Commonwealth Bank of Australia,0.0086,0.01025,0.014
+Westpac,Westpac Banking Corporation,0.0079,0.01025,0.014

@@ -1,0 +1,936 @@
+<title>RBA surcharge reform case study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Besley:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --table: #c29d72;
+  --paper: #efe4cd;
+  --field: #f8f0de;
+  --oat: #dccdb0;
+  --paper-lit: #f7f4ec;
+  --ink: #1d1a17;
+  --muted: #55483a;
+  --heading: #1b2238;
+  --on-lit: #1d1a17;
+  --pencil: #574f46;
+  --on-table-muted: #3a332b;
+  --navy: #27304f;
+  --navy-deep: #1b2238;
+  --on-navy: #efe4cd;
+  --thread: #f0b06a;
+  --cloth-red: #a8402f;
+  --cloth-teal: #216b6c;
+  --cloth-mustard: #7d6210;
+  --on-cloth: #f6ecd6;
+  --orange: #e0812f;
+  --orange-deep: #9c531a;
+  --on-orange: #1d1a17;
+  --sel-bg: #27304f;
+  --sel-fg: #efe4cd;
+  --link: #8a3f12;
+  --stitch: rgba(39, 48, 79, 0.5);
+  --rule: rgba(39, 48, 79, 0.28);
+  --focus-band: #ffe2a8;
+  --margin-red: #c2352b;
+  --code: #e3d5b8;
+  --alert: #a3321f;
+  --done: #4f6a26;
+  --bar-1: #27304f;
+  --bar-2: #216b6c;
+  --bar-3: #8a6c12;
+  --bar-4: #c2571f;
+  --track: #dccdb0;
+  --tape: rgba(240, 222, 160, 0.78);
+  --highlighter: #f3d67c;
+  --lift: 1px 1px 1px rgba(54, 30, 8, 0.36), 5px 9px 13px -6px rgba(54, 30, 8, 0.48), 14px 24px 32px -18px rgba(54, 30, 8, 0.44);
+  --lift-high: 1px 2px 2px rgba(54, 30, 8, 0.34), 9px 16px 22px -9px rgba(54, 30, 8, 0.5), 26px 46px 64px -28px rgba(54, 30, 8, 0.58);
+  --felt-press: inset 0 -3px 5px rgba(110, 44, 0, 0.3), inset 0 2px 2px rgba(255, 240, 210, 0.4), 0 3px 0 #9c531a, 0 8px 8px -4px rgba(20, 12, 4, 0.45);
+  --felt-quiet: inset 0 -2px 4px rgba(90, 70, 30, 0.25), 0 3px 0 rgba(0, 0, 0, 0.28), 0 7px 7px -3px rgba(20, 12, 4, 0.35);
+  --lit-band: #ffe2a8;
+  --sk-ink: #8f2a1f;
+  --sk-line: rgba(143, 42, 31, 0.5);
+  --sk-bg: #fbf7ea;
+  --pencil-rule: rgba(87, 79, 70, 0.4);
+  --font-display: "Besley", "Noto Serif HK", "Songti TC", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+  --ot-wool: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 1.1' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.05 0 0 0 0 0.04 0 0 0 0.9 -0.36'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23w)'/%3E%3C/svg%3E");
+  --ot-deckle: polygon(0.0% 0.5px, 2.9% 0.2px, 5.9% 1.4px, 8.8% 0.3px, 11.8% 0.6px, 14.7% 0.1px, 17.6% 0.2px, 20.6% 0.9px, 23.5% 0.5px, 26.5% 0.4px, 29.4% 1.6px, 32.4% 0.4px, 35.3% 0.7px, 38.2% 0.7px, 41.2% 0.2px, 44.1% 0.3px, 47.1% 0.2px, 50.0% 2.1px, 52.9% 1.9px, 55.9% 0.0px, 58.8% 0.1px, 61.8% 0.7px, 64.7% 0.2px, 67.6% 0.3px, 70.6% 0.5px, 73.5% 1.5px, 76.5% 1.9px, 79.4% 0.6px, 82.4% 2.1px, 85.3% 1.6px, 88.2% 0.6px, 91.2% 0.6px, 94.1% 0.2px, 97.1% 0.2px, 100.0% 0.9px, calc(100% - 0.0px) 2.9%, calc(100% - 1.7px) 5.9%, calc(100% - 0.1px) 8.8%, calc(100% - 0.3px) 11.8%, calc(100% - 0.5px) 14.7%, calc(100% - 1.1px) 17.6%, calc(100% - 0.7px) 20.6%, calc(100% - 0.2px) 23.5%, calc(100% - 0.4px) 26.5%, calc(100% - 0.3px) 29.4%, calc(100% - 0.3px) 32.4%, calc(100% - 0.9px) 35.3%, calc(100% - 0.7px) 38.2%, calc(100% - 0.4px) 41.2%, calc(100% - 0.2px) 44.1%, calc(100% - 1.4px) 47.1%, calc(100% - 0.5px) 50.0%, calc(100% - 0.9px) 52.9%, calc(100% - 0.4px) 55.9%, calc(100% - 0.9px) 58.8%, calc(100% - 1.2px) 61.8%, calc(100% - 0.7px) 64.7%, calc(100% - 0.0px) 67.6%, calc(100% - 0.1px) 70.6%, calc(100% - 0.4px) 73.5%, calc(100% - 0.5px) 76.5%, calc(100% - 1.6px) 79.4%, calc(100% - 1.3px) 82.4%, calc(100% - 0.8px) 85.3%, calc(100% - 0.6px) 88.2%, calc(100% - 0.5px) 91.2%, calc(100% - 0.4px) 94.1%, calc(100% - 0.3px) 97.1%, calc(100% - 0.7px) 100.0%, 97.1% calc(100% - 0.1px), 94.1% calc(100% - 0.2px), 91.2% calc(100% - 2.1px), 88.2% calc(100% - 0.7px), 85.3% calc(100% - 0.6px), 82.4% calc(100% - 0.5px), 79.4% calc(100% - 1.5px), 76.5% calc(100% - 0.1px), 73.5% calc(100% - 2.1px), 70.6% calc(100% - 1.0px), 67.6% calc(100% - 0.2px), 64.7% calc(100% - 0.4px), 61.8% calc(100% - 0.6px), 58.8% calc(100% - 0.1px), 55.9% calc(100% - 0.7px), 52.9% calc(100% - 0.8px), 50.0% calc(100% - 1.8px), 47.1% calc(100% - 0.7px), 44.1% calc(100% - 0.3px), 41.2% calc(100% - 0.3px), 38.2% calc(100% - 0.2px), 35.3% calc(100% - 0.1px), 32.4% calc(100% - 0.0px), 29.4% calc(100% - 0.3px), 26.5% calc(100% - 0.2px), 23.5% calc(100% - 1.2px), 20.6% calc(100% - 0.0px), 17.6% calc(100% - 0.7px), 14.7% calc(100% - 1.2px), 11.8% calc(100% - 0.8px), 8.8% calc(100% - 0.3px), 5.9% calc(100% - 0.1px), 2.9% calc(100% - 0.4px), 0.0% calc(100% - 1.3px), 1.1px 97.1%, 0.2px 94.1%, 0.5px 91.2%, 0.2px 88.2%, 0.1px 85.3%, 0.3px 82.4%, 0.4px 79.4%, 1.8px 76.5%, 0.8px 73.5%, 0.3px 70.6%, 0.2px 67.6%, 2.0px 64.7%, 1.8px 61.8%, 0.2px 58.8%, 0.0px 55.9%, 0.1px 52.9%, 0.0px 50.0%, 1.7px 47.1%, 1.9px 44.1%, 0.1px 41.2%, 0.2px 38.2%, 1.9px 35.3%, 0.2px 32.4%, 0.3px 29.4%, 0.0px 26.5%, 0.6px 23.5%, 0.8px 20.6%, 0.4px 17.6%, 0.3px 14.7%, 0.3px 11.8%, 1.7px 8.8%, 0.0px 5.9%, 0.3px 2.9%);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --table: #241a12;
+  --paper: #36291e;
+  --field: #281d15;
+  --oat: #4b3a2b;
+  --paper-lit: #f7eedb;
+  --ink: #f3e6c8;
+  --muted: #cdb995;
+  --heading: #f6ead0;
+  --on-lit: #1d1a17;
+  --pencil: #574f46;
+  --on-table-muted: #e6d4b6;
+  --navy: #2c3660;
+  --navy-deep: #1e2643;
+  --on-navy: #f3e6c8;
+  --thread: #f6b874;
+  --cloth-red: #a8402f;
+  --cloth-teal: #216b6c;
+  --cloth-mustard: #7d6210;
+  --on-cloth: #f6ecd6;
+  --orange: #ea8a33;
+  --orange-deep: #8a4a14;
+  --on-orange: #1d1a17;
+  --sel-bg: #f3e6c8;
+  --sel-fg: #1d1a17;
+  --link: #f6b874;
+  --stitch: rgba(246, 184, 116, 0.5);
+  --rule: rgba(246, 184, 116, 0.25);
+  --focus-band: #1d1a17;
+  --margin-red: #c2352b;
+  --code: #281d15;
+  --alert: #f08d76;
+  --done: #a9c670;
+  --bar-1: #8f9fdd;
+  --bar-2: #55b3b0;
+  --bar-3: #d3ac3c;
+  --bar-4: #ea8a33;
+  --track: #4b3a2b;
+  --tape: rgba(240, 222, 160, 0.78);
+  --highlighter: #f3d67c;
+  --lift: 1px 1px 1px rgba(9, 4, 0, 0.36), 5px 9px 13px -6px rgba(9, 4, 0, 0.48), 14px 24px 32px -18px rgba(9, 4, 0, 0.44);
+  --lift-high: 1px 2px 2px rgba(9, 4, 0, 0.34), 9px 16px 22px -9px rgba(9, 4, 0, 0.5), 26px 46px 64px -28px rgba(9, 4, 0, 0.58);
+  --felt-press: inset 0 -3px 5px rgba(110, 44, 0, 0.3), inset 0 2px 2px rgba(255, 240, 210, 0.4), 0 3px 0 #8a4a14, 0 8px 8px -4px rgba(20, 12, 4, 0.45);
+  --felt-quiet: inset 0 -2px 4px rgba(90, 70, 30, 0.25), 0 3px 0 rgba(0, 0, 0, 0.28), 0 7px 7px -3px rgba(20, 12, 4, 0.35);
+  --lit-band: #ffe2a8;
+  --sk-ink: #8f2a1f;
+  --sk-line: rgba(143, 42, 31, 0.5);
+  --sk-bg: #fbf7ea;
+  --pencil-rule: rgba(87, 79, 70, 0.4);
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --table: #241a12;
+  --paper: #36291e;
+  --field: #281d15;
+  --oat: #4b3a2b;
+  --paper-lit: #f7eedb;
+  --ink: #f3e6c8;
+  --muted: #cdb995;
+  --heading: #f6ead0;
+  --on-lit: #1d1a17;
+  --pencil: #574f46;
+  --on-table-muted: #e6d4b6;
+  --navy: #2c3660;
+  --navy-deep: #1e2643;
+  --on-navy: #f3e6c8;
+  --thread: #f6b874;
+  --cloth-red: #a8402f;
+  --cloth-teal: #216b6c;
+  --cloth-mustard: #7d6210;
+  --on-cloth: #f6ecd6;
+  --orange: #ea8a33;
+  --orange-deep: #8a4a14;
+  --on-orange: #1d1a17;
+  --sel-bg: #f3e6c8;
+  --sel-fg: #1d1a17;
+  --link: #f6b874;
+  --stitch: rgba(246, 184, 116, 0.5);
+  --rule: rgba(246, 184, 116, 0.25);
+  --focus-band: #1d1a17;
+  --margin-red: #c2352b;
+  --code: #281d15;
+  --alert: #f08d76;
+  --done: #a9c670;
+  --bar-1: #8f9fdd;
+  --bar-2: #55b3b0;
+  --bar-3: #d3ac3c;
+  --bar-4: #ea8a33;
+  --track: #4b3a2b;
+  --tape: rgba(240, 222, 160, 0.78);
+  --highlighter: #f3d67c;
+  --lift: 1px 1px 1px rgba(9, 4, 0, 0.36), 5px 9px 13px -6px rgba(9, 4, 0, 0.48), 14px 24px 32px -18px rgba(9, 4, 0, 0.44);
+  --lift-high: 1px 2px 2px rgba(9, 4, 0, 0.34), 9px 16px 22px -9px rgba(9, 4, 0, 0.5), 26px 46px 64px -28px rgba(9, 4, 0, 0.58);
+  --felt-press: inset 0 -3px 5px rgba(110, 44, 0, 0.3), inset 0 2px 2px rgba(255, 240, 210, 0.4), 0 3px 0 #8a4a14, 0 8px 8px -4px rgba(20, 12, 4, 0.45);
+  --felt-quiet: inset 0 -2px 4px rgba(90, 70, 30, 0.25), 0 3px 0 rgba(0, 0, 0, 0.28), 0 7px 7px -3px rgba(20, 12, 4, 0.35);
+  --lit-band: #ffe2a8;
+  --sk-ink: #8f2a1f;
+  --sk-line: rgba(143, 42, 31, 0.5);
+  --sk-bg: #fbf7ea;
+  --pencil-rule: rgba(87, 79, 70, 0.4);
+  color-scheme: dark; }
+
+body { background: var(--table); margin: 0; }
+.ot-page { margin: 0; background: var(--table) var(--ot-wool) 0 0 / 220px; color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-text-size-adjust: 100%;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: clamp(28px, 5vw, 64px) 72px; overflow-x: clip; }
+:where(.ot-page) *, :where(.ot-page) *::before, :where(.ot-page) *::after { box-sizing: border-box; }
+:where(.ot-page) :where(h1, h2, h3, h4) { font-family: var(--font-display); color: var(--heading); margin: 0; line-height: 1.25; text-wrap: balance; }
+:where(.ot-page) p { margin: 0; }
+:where(.ot-page) a { color: inherit; }
+:where(.ot-page) :where(button, textarea, input) { font: inherit; color: inherit; }
+.ot-num, .ot-page table, .ot-page output { font-variant-numeric: tabular-nums; }
+.ot-small { font-size: 0.875rem; color: var(--muted); }
+:where(.ot-page) :where(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--focus-band); }
+.ot-page .ot-lit :where(a, summary, button):focus-visible { outline-color: var(--on-lit); box-shadow: 0 0 0 3px var(--lit-band); }
+.skip { position: absolute; left: 16px; top: -80px; background: var(--paper); color: var(--ink); padding: 10px 14px; border-radius: 10px; z-index: 10; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* Sheet */
+.ot-sheet { --pad: clamp(14px, 3.4vw, 28px); background: var(--paper); border: 2px dashed var(--stitch); border-radius: 22px 18px 24px 17px / 18px 22px 17px 24px; box-shadow: 0 0 0 7px var(--paper), var(--lift); margin: 7px; padding: var(--pad); display: grid; gap: 16px; min-width: 0; }
+.ot-sheet > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.ot-sheet > header h2 { font-weight: 900; font-size: clamp(1.5rem, 5vw, 2rem); }
+.ot-sheet > header .ot-meta { color: var(--muted); font-size: 0.9rem; }
+.ot-sheet h3 { font-size: 1.12rem; font-weight: 700; }
+.ot-lede { color: var(--muted); max-width: 44em; }
+.ot-sheet a { color: var(--link); }
+.ot-rows { display: grid; max-width: 62em; }
+.ot-rows > * { padding: 14px 0; border-top: 2px dashed var(--rule); min-width: 0; }
+.ot-rows > *:first-child { border-top: 0; padding-top: 2px; }
+.sub { border-top: 2px dashed var(--rule); padding-top: 16px; display: grid; gap: 12px; min-width: 0; }
+
+/* Tabs, hanging */
+.ot-tabs { display: flex; gap: 6px; }
+.ot-tabs a { flex: none; text-decoration: none; font-family: var(--font-display); font-weight: 700; color: var(--on-cloth); display: flex; align-items: center; }
+.ot-tabs a:nth-child(3n+1) { background-color: var(--cloth-red); }
+.ot-tabs a:nth-child(3n+2) { background-color: var(--cloth-teal); }
+.ot-tabs a:nth-child(3n) { background-color: var(--cloth-mustard); }
+.ot-tabs--hang { align-items: flex-start; padding: 0; margin: 0; }
+.ot-tabs--hang a { font: 700 clamp(0.94rem, 0.8rem + 0.9vw, 1.2rem)/1 var(--font-display); padding: 12px clamp(10px, 3vw, 22px) 16px; min-height: 44px; border-radius: 0 0 12px 12px; box-shadow: var(--lift); }
+.ot-tabs--hang a:hover, .ot-tabs--hang a:focus-visible { padding-bottom: 26px; }
+.ot-tabs--hang a:active { padding-bottom: 21px; filter: brightness(0.92); }
+.ot-page .ot-tabs--hang a:focus-visible { outline: 3px solid var(--on-lit); outline-offset: 3px; box-shadow: 0 0 0 3px var(--lit-band), var(--lift); }
+
+/* Button, chip, badge */
+.ot-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px 2px; border: 0; cursor: pointer; text-decoration: none; font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; color: var(--on-orange); background: var(--orange); border-radius: 23px 26px 22px 25px / 25px 21px 26px 22px; box-shadow: var(--felt-press); }
+.ot-btn:active { translate: 0 2px; }
+.ot-page .ot-btn:focus-visible { box-shadow: 0 0 0 3px var(--focus-band), 0 3px 0 var(--orange-deep); }
+.ot-chip { min-height: 44px; padding: 6px 14px 7px; border: 2px dashed var(--stitch); background: transparent; border-radius: 14px 16px 13px 15px; cursor: pointer; text-align: left; line-height: 1.4; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--font-body); color: var(--ink); }
+.ot-chip[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-fg); border-style: solid; border-color: var(--sel-bg); }
+.ot-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ot-filter .ot-lab { font-size: 0.85rem; color: var(--muted); font-weight: 700; margin-right: 2px; flex: 0 0 7.5em; }
+.ot-filter .ot-chip { padding: 4px 14px 5px; font-size: 0.92rem; }
+.ot-badge { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 1px 9px 2px; border-radius: 9px; background: var(--oat); color: var(--ink); white-space: nowrap; }
+.ot-badge--p1 { background: var(--cloth-red); color: var(--on-cloth); }
+.ot-badge--p2 { background: var(--cloth-mustard); color: var(--on-cloth); }
+.ot-badge--area { background: transparent; border: 1.5px dashed var(--stitch); }
+
+/* Cards set into a sheet */
+.ot-q { background: var(--field); border: 1.5px solid var(--rule); border-radius: 14px 12px 15px 11px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.ot-q .ot-top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.ot-q .ot-id { font-family: var(--font-display); font-weight: 900; color: var(--link); flex: none; }
+.ot-q .ot-why { font-size: 0.88rem; color: var(--muted); }
+
+/* Meter and bars */
+.ot-mtr { display: grid; gap: 4px; font-size: 0.88rem; }
+.ot-mtr .ot-mh { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.ot-mtr .ot-mh b { font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; color: var(--heading); line-height: 1; font-variant-numeric: normal; }
+.ot-mtr .ot-to { margin-left: auto; font-weight: 700; color: var(--ink); }
+.ot-trk { height: 14px; border-radius: 8px; background: var(--track); position: relative; }
+.ot-trk .ot-fill { height: 100%; border-radius: 8px; background: var(--bar-1); }
+.ot-trk .ot-tgt { position: absolute; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; background: var(--ink); translate: -50% 0; z-index: 1; box-shadow: 0 0 0 1.5px var(--paper); }
+.ot-trk .ot-tgt--b { background: var(--bar-4); }
+.ot-pkey { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.82rem; color: var(--muted); align-items: center; }
+.ot-pkey i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.k-bar { width: 22px; height: 9px; border-radius: 5px; }
+.k-tgt { width: 3px; height: 16px; border-radius: 2px; background: var(--ink); }
+
+/* Brand layer */
+.ot-piece { position: relative; transform: rotate(var(--r, 0deg)); color: var(--on-lit); font-family: var(--font-display); min-width: 0; }
+.ot-lit { --bg: var(--paper-lit); --lines: none; position: relative; isolation: isolate; }
+.ot-lit::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--lines), var(--bg); clip-path: var(--ot-deckle); border-radius: inherit; }
+.ot-lit::after { content: ''; position: absolute; inset: 3px; z-index: -2; box-shadow: var(--lift); border-radius: inherit; }
+.ot-tape { position: absolute; left: 50%; top: -15px; width: 120px; height: 32px; margin-left: -60px; transform: rotate(-3deg); background: var(--tape); }
+.ot-namecard { padding: clamp(28px, 4vw, 64px) clamp(26px, 4vw, 64px) clamp(34px, 4vw, 60px); --r: -1.3deg; margin-bottom: 46px; --lines: linear-gradient(122deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 36%, rgba(54, 30, 8, 0) 64%, rgba(54, 30, 8, 0.08)), linear-gradient(90deg, transparent 0 13px, rgba(194, 53, 43, 0.3) 13px 14.5px, transparent 14.5px), repeating-linear-gradient(180deg, transparent 0 17px, rgba(47, 124, 128, 0.11) 17px 18px); max-width: 1040px; }
+.ot-namecard::after { box-shadow: var(--lift-high); }
+.ot-page .ot-namecard h1 { color: var(--on-lit); font-weight: 900; font-size: clamp(2.7rem, 1.2rem + 7vw, 6.6rem); line-height: 0.92; letter-spacing: -0.035em; max-width: 9em; }
+.ot-namecard .ot-lede2 { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.4; max-width: 26em; margin-top: 1.2em; text-wrap: pretty; }
+.ot-namecard .ot-tabs--hang { position: absolute; left: clamp(26px, 4vw, 64px); top: calc(100% - 2px); }
+.ot-page .ot-piece :is(h2, h3) { color: inherit; font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.3rem); line-height: 1.1; }
+.ot-say { font-size: clamp(1.12rem, 0.98rem + 0.5vw, 1.42rem); line-height: 1.38; margin-top: 0.7em; max-width: 30em; text-wrap: pretty; }
+.ot-fine { font-size: 0.875rem; line-height: 1.5; color: var(--pencil); margin-top: 1em; max-width: 38em; text-wrap: pretty; }
+.ot-lead-n b { display: block; font: 900 clamp(3.1rem, 1.6rem + 5vw, 6.4rem)/0.88 var(--font-display); letter-spacing: -0.04em; margin: 0 0 0.14em -0.04em; font-variant-numeric: normal; }
+.ot-lead-n { font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem); line-height: 1.3; font-weight: 700; }
+.ot-sk { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px 10px; }
+.ot-sk li { position: relative; font: 700 max(13.5px, 0.8rem)/1.25 var(--font-display); letter-spacing: 0.01em; color: var(--sk-ink); padding: 6px 17px 7px; border-radius: 1.5px; background: linear-gradient(var(--sk-line), var(--sk-line)) 0 2.5px/100% 1px no-repeat, linear-gradient(var(--sk-line), var(--sk-line)) 0 calc(100% - 2.5px)/100% 1px no-repeat, var(--sk-bg); box-shadow: 0 1px 1.5px rgba(60, 35, 10, 0.45); }
+
+/* Page layout */
+.board { max-width: 1180px; margin-inline: auto; display: grid; gap: clamp(56px, 8vw, 112px); }
+.board > section { min-width: 0; scroll-margin-top: 16px; }
+.pad { padding: clamp(22px, 2.6vw, 44px); }
+.on-table { font-family: var(--font-display); color: var(--ink); margin: 0 7px clamp(20px, 3vw, 34px); }
+.on-table h2 { color: var(--ink); font-weight: 900; font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem); letter-spacing: -0.02em; line-height: 1.08; }
+.on-table p { color: var(--on-table-muted); max-width: 34em; margin-top: 8px; font-size: 1.05rem; }
+.byline { font-weight: 700; margin-top: 26px; }
+.numbers { display: grid; gap: clamp(30px, 3.4vw, 56px) clamp(20px, 2.2vw, 40px); }
+.numbers .ans .ot-say { margin-top: 0; max-width: 34em; }
+@media (min-width: 900px) {
+  .numbers { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+  .numbers .ans { grid-column: 2 / 12; }
+  .numbers .n1 { grid-column: 1 / 8; }
+  .numbers .n2 { grid-column: 8 / 13; margin-top: 84px; }
+  .numbers .n3 { grid-column: 3 / 11; }
+}
+.numbers .ans { --r: 0.5deg; } .numbers .n1 { --r: -0.9deg; } .numbers .n2 { --r: 1.2deg; } .numbers .n3 { --r: -0.5deg; }
+
+/* Calculator */
+.calc { display: grid; gap: 22px; }
+@media (min-width: 880px) { .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.ctls { display: grid; gap: 4px; min-width: 0; }
+.ctl { display: grid; gap: 0; min-width: 0; padding-top: 8px; }
+.ctl .lab { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.ctl label { font-weight: 700; }
+.ctl output { margin-left: auto; font-weight: 700; font-family: var(--font-display); font-size: 1.1rem; color: var(--heading); font-variant-numeric: normal; }
+.ctl input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--orange); background: transparent; cursor: pointer; }
+.ctl .ot-small { margin-top: -4px; }
+.res { display: grid; gap: 14px; min-width: 0; }
+.res .big { font: 900 clamp(2.1rem, 1.4rem + 3vw, 3.3rem)/1 var(--font-display); color: var(--heading); letter-spacing: -0.02em; font-variant-numeric: normal; }
+.kv { display: grid; margin: 0; }
+.kv > div { display: flex; gap: 6px 14px; justify-content: space-between; align-items: baseline; flex-wrap: wrap; padding: 9px 0; border-top: 2px dashed var(--rule); }
+.kv > div:first-child { border-top: 0; }
+.kv dt { color: var(--muted); min-width: 0; }
+.kv dd { margin: 0 0 0 auto; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; min-width: 0; }
+.tbl { border-collapse: collapse; font-size: 0.92rem; width: 100%; }
+.tbl :is(th, td) { border: 1px solid var(--rule); padding: 7px 9px; text-align: left; vertical-align: top; }
+.tbl thead th { background: var(--code); }
+.tbl .r { text-align: right; white-space: nowrap; }
+
+/* Heatmap */
+.heat { border-collapse: separate; border-spacing: clamp(3px, 1vw, 5px); width: 100%; min-width: 300px; table-layout: fixed; }
+.heat th { font-size: 0.85rem; color: var(--muted); font-weight: 700; text-align: center; padding: 4px 2px; line-height: 1.3; }
+.heat tbody th { text-align: left; width: 4.2em; }
+.heat td { border: 1.5px solid var(--rule); border-radius: 12px 10px 13px 9px; padding: 12px 2px; text-align: center; background: color-mix(in srgb, var(--hc) calc(var(--hp) * 1%), var(--field)); }
+.heat td b { display: block; font-family: var(--font-display); font-weight: 900; font-size: clamp(0.8rem, 0.42rem + 1.6vw, 1.4rem); color: var(--ink); line-height: 1.1; font-variant-numeric: normal; }
+.heat td span { font-size: 0.78rem; color: var(--ink); display: block; line-height: 1.35; margin-top: 3px; }
+.heat td.base { border: 2.5px solid var(--ink); }
+
+/* Tornado */
+.tor { display: grid; }
+.tor > div { padding: 10px 0; border-top: 2px dashed var(--rule); display: grid; gap: 5px; min-width: 0; }
+.tor > div:first-child { border-top: 0; }
+.tor .nm { font-weight: 700; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.tor .nm span { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 0.88rem; }
+.tor .ot-trk { height: 16px; }
+.tor .seg { position: absolute; top: 0; bottom: 0; min-width: 2px; }
+.tor .seg.lo { background: var(--bar-2); } .tor .seg.hi { background: var(--bar-4); }
+.tor .ends { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.axis { position: relative; height: 1.6em; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.axis span { position: absolute; translate: -50% 0; white-space: nowrap; }
+
+/* Charts */
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { font-family: var(--font-body); font-size: 12.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart text.v { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart .ln { fill: none; stroke: var(--bar-1); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.chart .pt { fill: var(--bar-1); stroke: var(--paper); stroke-width: 1.5; }
+.abars { display: grid; gap: 7px; }
+.abar { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 3.4em; gap: 8px; align-items: center; font-size: 0.88rem; }
+.abar .pct { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.two { display: grid; gap: 22px; }
+@media (min-width: 880px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .two > .sub { border-top: 0; padding-top: 0; } }
+.two > div { min-width: 0; }
+
+/* Method */
+.method { display: grid; gap: clamp(30px, 3.4vw, 56px) clamp(20px, 2.2vw, 40px); }
+@media (min-width: 900px) { .method { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; } .method .pipe-piece { grid-column: 1 / 13; } .method .v1 { grid-column: 1 / 6; } .method .v2 { grid-column: 6 / 13; margin-top: 40px; } }
+.method .v1 { --r: -1deg; } .method .v2 { --r: 0.8deg; }
+.pipe { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 34px; }
+.pipe li { position: relative; border: 2px dashed var(--pencil); border-radius: 4px; padding: 12px 14px 14px; min-width: 0; font-size: 0.95rem; line-height: 1.45; }
+.pipe li b { display: block; font-size: 1.12rem; line-height: 1.2; margin-bottom: 6px; }
+.pipe li small { display: block; color: var(--pencil); font-size: 0.875rem; margin-top: 6px; }
+.pipe li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; top: 100%; translate: -50% 2px; font: 900 1.5rem/1.2 var(--font-display); color: var(--on-lit); }
+@media (min-width: 900px) {
+  .pipe { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .pipe li:not(:last-child)::after { content: "→"; left: 100%; top: 50%; translate: 5px -50%; }
+}
+.pipe ol { margin: 0; padding-left: 1.3em; }
+
+/* Process */
+.flow { display: grid; gap: 10px; }
+.flow .st { background: var(--field); border: 1.5px solid var(--rule); border-radius: 14px 12px 15px 11px; padding: 12px 14px; display: grid; gap: 8px 16px; min-width: 0; }
+.flow .st > div { min-width: 0; }
+.flow .who { font-family: var(--font-display); font-weight: 700; color: var(--heading); display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; }
+.flow .k { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+@media (min-width: 880px) { .flow .st { grid-template-columns: 11em minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.9fr); } }
+.stories { display: grid; gap: 12px; }
+@media (min-width: 880px) { .stories { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.stories details { border-top: 2px dashed var(--rule); padding-top: 4px; }
+.stories summary, .fold > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; gap: 8px; border-radius: 8px; }
+.stories summary::before, .fold > summary::before { content: "+"; font-weight: 700; width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--oat); color: var(--ink); display: inline-grid; place-items: center; line-height: 1; flex: none; }
+.stories details[open] > summary::before, .fold[open] > summary::before { content: "\2212"; }
+.stories summary, .fold > summary { list-style: none; } .stories summary::-webkit-details-marker, .fold > summary::-webkit-details-marker { display: none; }
+@media (min-width: 880px) { .stories > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.stories dl { margin: 4px 0 6px; display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 6px 10px; font-size: 0.94rem; }
+.stories dt { font-weight: 700; } .stories dd { margin: 0; }
+
+/* Memo */
+.memo { max-width: 760px; margin-inline: auto; padding: clamp(26px, 5vw, 56px) clamp(20px, 5vw, 60px); font-size: 1.02rem; line-height: 1.6; overflow-wrap: anywhere; }
+.ot-page .memo h2 { font-weight: 900; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem); line-height: 1.12; }
+.ot-page .memo h3 { font-size: 1.25rem; margin: 1.5em 0 0.4em; padding-top: 0.9em; border-top: 2px dashed var(--pencil-rule); }
+.memo .meta { margin: 14px 0 0; display: grid; gap: 2px; font-size: 0.92rem; color: var(--pencil); }
+.memo .meta b { color: var(--on-lit); }
+.memo :is(ol, ul) { padding-left: 1.3em; margin: 0.5em 0; }
+.memo li { margin: 0.55em 0; max-width: 36em; }
+.memo p { max-width: 36em; }
+
+.srcs { margin: 0; padding: 0; list-style: none; display: grid; }
+.srcs li { padding: 10px 0; border-top: 2px dashed var(--rule); display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.srcs li:first-child { border-top: 0; }
+.lims { margin: 0; padding-left: 1.2em; max-width: 44em; display: grid; gap: 8px; }
+.foot { font-family: var(--font-display); color: var(--on-table-muted); text-align: center; font-size: 0.95rem; margin: 0 7px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ot-btn { transition: translate 0.08s; }
+  .ot-tabs--hang a { transition: padding-bottom 0.18s, filter 0.12s; }
+}
+</style>
+
+<div class="ot-page" lang="en">
+<a class="skip" href="#answer">Skip to the answer</a>
+<main class="board">
+
+<section id="top" aria-labelledby="h-top">
+  <div class="ot-namecard ot-lit ot-piece">
+    <h1 id="h-top">The surcharge reform, <span style="white-space:nowrap">end to end</span></h1>
+    <p class="ot-lede2">How should an SME payments provider respond to the RBA&#x27;s card surcharge ban? A business analysis case study: stakeholders, requirements, data, model and a one-page answer.</p>
+    <p class="byline">Owen Tsai · Business analysis case study · December 2026</p>
+    <p class="ot-fine" style="margin-top:4px">Public RBA data only. Not KPay data.</p>
+    <nav class="ot-tabs ot-tabs--hang" aria-label="Jump to">
+      <a href="#answer">Answer</a><a href="#calculator">Calculator</a><a href="#evidence">Evidence</a>
+    </nav>
+  </div>
+</section>
+
+<section id="answer" aria-labelledby="h-answer">
+  <div class="on-table">
+    <h2 id="h-answer">The answer</h2>
+    <p>From 1 Oct 2026 the Reserve Bank of Australia (RBA) removed card surcharges on eftpos, Mastercard and Visa and cut interchange caps. I asked how the annual card cost of an illustrative small merchant, modelled on a Sydney café, changes, and how an SME payments provider's sales and partnership teams should respond.</p>
+  </div>
+  <div class="numbers">
+    <div class="ans ot-lit ot-piece pad"><span class="ot-tape" aria-hidden="true"></span><p class="ot-say">Small merchants that used to add a 1% card surcharge now pay more for card acceptance in all 27 scenarios tested, about A$4,300 a year for the illustrative merchant in this memo, because the surcharge revenue they lost is about ten times the full interchange saving they can gain; the best sales opening is a plan and pricing review, which is worth 3.8 times the reform saving (2.5 times if the merchant's 1.4% includes GST).</p></div>
+<div class="n1 ot-lit ot-piece pad"><p class="ot-lead-n"><b>A$4,279</b>a year (+0.87% on prices)</p><p class="ot-say">Illustrative merchant, modelled on a Sydney café: A$500k turnover, 90% card, 1.4% single-rate plan, 1% surcharge before 1 Oct 2026, half of the interchange saving passed on.</p><p class="ot-fine">It loses A$4,500 of surcharge revenue and gains A$221 of lower fees. Keeping profit unchanged needs a 0.87% price rise, about 17 cents on a A$20 order. Across the 27 core scenarios the change is A$1,803 to A$9,500 a year.</p></div>
+<div class="n2 ot-lit ot-piece pad"><p class="ot-lead-n"><b>0.10</b>percentage points</p><p class="ot-say">The wholesale (interchange) saving on this merchant's card mix (59.7% debit, 37.1% credit, 3.2% foreign cards) is 0.098pp of card sales, or A$442 a year if fully passed on.</p><p class="ot-fine">If the merchant paid close to the old caps, the saving rises to 0.23pp (A$1,052). Debit saves nothing in the base case, because the average debit rate (0.09%) is already below the new 0.16% cap; the saving comes from credit (cap 0.8% to 0.3%) and foreign cards (new 1.0% cap from 1 Apr 2027).</p></div>
+<div class="n3 ot-lit ot-piece pad"><p class="ot-lead-n"><b>0.68</b>percentage points</p><p class="ot-say">Small-merchant fees across 12 large acquirers range from 0.79% to 1.47% (median 1.03%, RBA C10, Sep-2026 quarter).</p><p class="ot-fine">Moving the illustrative merchant from a 1.4% plan to the median saves A$1,688 a year, 3.8 times the reform saving. C10 fees exclude GST and terminal hire, so the 1.4% is taken as excluding GST, in line with Checkout.com, Worldpay and Square (1.38% to 1.47%). If the merchant's 1.4% includes GST, the saving is about A$1,115 (2.5 times).</p></div>
+  </div>
+</section>
+
+<section id="calculator" aria-labelledby="h-calc">
+  <div class="ot-sheet">
+    <header><h2 id="h-calc">Try your own merchant</h2><span class="ot-meta">Annual steady state, all caps in force</span></header>
+    <p class="ot-lede">Move a slider and the result updates. Each input says whether it is an assumption of mine, an RBA fact or a value derived from RBA tables. It opens on the illustrative merchant from the memo.</p>
+    <div class="calc">
+      <form class="ctls" id="calc-form" onsubmit="return false">
+        <div class="ctl"><div class="lab"><label for="in-turnover">Annual turnover</label> <span class="ot-badge ot-badge--area">Assumption</span><output id="out-turnover" for="in-turnover"></output></div>
+          <input type="range" id="in-turnover" name="turnover" min="100000" max="2000000" step="10000" value="500000"></div>
+        <div class="ctl"><div class="lab"><label for="in-card_share">Card share of sales</label> <span class="ot-badge ot-badge--area">Assumption</span><output id="out-card_share" for="in-card_share"></output></div>
+          <input type="range" id="in-card_share" name="card_share" min="50" max="100" step="1" value="90"></div>
+        <div class="ctl"><div class="lab"><label for="in-surcharge">Surcharge the merchant used to add</label> <span class="ot-badge ot-badge--area">Assumption</span><output id="out-surcharge" for="in-surcharge"></output></div>
+          <input type="range" id="in-surcharge" name="surcharge" min="0" max="2" step="0.1" value="1"><p class="ot-small">These sources do not give a representative pre-ban surcharge rate.</p></div>
+        <div class="ctl"><div class="lab"><label for="in-pass_through">Interchange saving passed on</label> <span class="ot-badge ot-badge--area">Assumption</span><output id="out-pass_through" for="in-pass_through"></output></div>
+          <input type="range" id="in-pass_through" name="pass_through" min="0" max="100" step="5" value="50"><p class="ot-small">The share of the wholesale saving the provider passes on to the merchant.</p></div>
+        <div class="ctl"><div class="lab"><label for="in-avg_ticket">Average ticket</label> <span class="ot-badge ot-badge--area">Assumption</span><output id="out-avg_ticket" for="in-avg_ticket"></output></div>
+          <input type="range" id="in-avg_ticket" name="avg_ticket" min="5" max="60" step="1" value="20"></div>
+        <div class="ctl"><div class="lab"><label for="in-msf_before">Merchant service fee (MSF) before</label> <span class="ot-badge ot-badge--area">Assumption</span><output id="out-msf_before" for="in-msf_before"></output></div>
+          <input type="range" id="in-msf_before" name="msf_before" min="0.6" max="2" step="0.05" value="1.4"><p class="ot-small">About 1.4% is the RBA figure for small merchants on single-rate plans, taken here as excluding GST, the same basis as RBA table C10.</p></div>
+        <div class="ctl"><div class="lab"><label for="in-mix_credit">Credit share of card value</label> <span class="ot-badge ot-badge--area">Derived from RBA data</span><output id="out-mix_credit" for="in-mix_credit"></output></div>
+          <input type="range" id="in-mix_credit" name="mix_credit" min="0" max="100" step="0.1" value="37.09"></div>
+        <div class="ctl"><div class="lab"><label for="in-mix_foreign">Foreign-card share of card value</label> <span class="ot-badge ot-badge--area">Derived from RBA data</span><output id="out-mix_foreign" for="in-mix_foreign"></output></div>
+          <input type="range" id="in-mix_foreign" name="mix_foreign" min="0" max="20" step="0.1" value="3.22"><p class="ot-small" id="mix-note"></p></div>
+        <div class="ctl" style="padding-top:12px">
+          <div class="lab"><span id="lab-case" style="font-weight:700">Interchange before the reform</span> <span class="ot-badge ot-badge--area">Derived from RBA C12</span></div>
+          <div class="ot-filter" role="group" aria-labelledby="lab-case" style="margin-top:8px">
+            <button type="button" class="ot-chip" id="case-base" aria-pressed="true">RBA average (base)</button>
+            <button type="button" class="ot-chip" id="case-high" aria-pressed="false">Near the old caps (high case)</button>
+          </div>
+          <p class="ot-small" id="case-note" style="margin-top:8px"></p>
+        </div>
+        <div style="padding-top:14px"><button type="button" class="ot-btn" id="reset">Reset to the illustrative merchant</button></div>
+      </form>
+      <div class="res" id="results" aria-live="polite" aria-atomic="false">
+        <div class="ot-q">
+          <p class="ot-why">Net change in annual card cost</p>
+          <p class="big" id="o-net"></p>
+          <p id="o-net-note"></p>
+        </div>
+        <dl class="kv">
+          <div><dt>Per month</dt><dd id="o-month"></dd></div>
+          <div><dt>Per card order</dt><dd id="o-order"></dd></div>
+          <div><dt>Price rise needed on all sales to keep profit unchanged</dt><dd id="o-price"></dd></div>
+          <div><dt>Interchange saving passed on to the merchant</dt><dd id="o-pass"></dd></div>
+          <div><dt>Surcharge revenue lost</dt><dd id="o-sur"></dd></div>
+          <div><dt>Plan review saving, moving to the 1.03% median small-merchant fee</dt><dd id="o-plan"></dd></div>
+          <div><dt>Reform saving if fully passed on</dt><dd id="o-reform"></dd></div>
+        </dl>
+        <p class="ot-small" id="o-ratio"></p>
+        <div class="scroll">
+          <table class="tbl" aria-label="Card cost before and after the reform, A$ a year">
+            <thead><tr><th scope="col">A$ a year</th><th scope="col" class="r">Before</th><th scope="col" class="r">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Merchant service fee (MSF) paid</th><td class="r" id="b-msf0"></td><td class="r" id="b-msf1"></td></tr>
+              <tr><th scope="row">Surcharge collected</th><td class="r" id="b-sur0"></td><td class="r" id="b-sur1"></td></tr>
+              <tr><th scope="row">Net card cost</th><td class="r" id="b-net0"></td><td class="r" id="b-net1"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scenarios" aria-labelledby="h-sc">
+  <div class="ot-sheet">
+    <header><h2 id="h-sc">Scenarios</h2><span class="ot-meta">81 rows from the SQL scenario engine</span></header>
+    <p class="ot-lede">Net change in annual card cost for three turnover levels and three pass-through levels. Pick a card share and a prior surcharge. The 27 core scenarios in the memo are the 1% surcharge set. Cell shading uses one scale across all 81 rows.</p>
+    <div class="ot-filter" role="group" aria-labelledby="lab-cs"><span class="ot-lab" id="lab-cs">Card share</span><span id="chips-card" style="display:contents"></span></div>
+    <div class="ot-filter" role="group" aria-labelledby="lab-su"><span class="ot-lab" id="lab-su">Prior surcharge</span><span id="chips-sur" style="display:contents"></span></div>
+    <div class="scroll"><table class="heat" id="heat" aria-live="polite"></table></div>
+    <p class="ot-small" id="heat-note" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="sensitivity" aria-labelledby="h-tor">
+  <div class="ot-sheet">
+    <header><h2 id="h-tor">Sensitivity</h2><span class="ot-meta">One input moved at a time</span></header>
+    <p class="ot-lede">Each bar shows the net annual change when one input moves from its low to its high value and the others stay at base. The dark line is the base result, <span class="ot-num">A$4,279</span> a year. Inputs are ranked by swing.</p>
+    <p class="ot-pkey"><span><i class="k-bar" style="background:var(--bar-2)"></i>Input at its low value</span><span><i class="k-bar" style="background:var(--bar-4)"></i>Input at its high value</span><span><i class="k-tgt"></i>Base result</span></p>
+    <div class="tor" id="tor" role="group" aria-label="Tornado chart: net annual change by input, low and high values"></div>
+    <p class="ot-small">The MSF level and the average ticket do not change the net result. The MSF is paid before and after, so it cancels out, and the ticket only sets the cents per order.</p>
+  </div>
+</section>
+
+<section id="evidence" aria-labelledby="h-ev">
+  <div class="ot-sheet">
+    <header><h2 id="h-ev">Evidence from RBA statistics</h2><span class="ot-meta">Snapshot 1 Dec 2026</span></header>
+    <div class="chart" style="display:grid;gap:8px;min-width:0">
+      <h3>Debit share of card purchase value, September each year</h3>
+      <p class="ot-small" id="deb-note"></p>
+      <div id="deb" role="img"></div>
+      <p class="ot-small">Source: RBA tables C1.1 and C2.1. Debit purchases as a share of debit plus credit purchase value.</p>
+    </div>
+    <div class="two">
+      <div class="sub">
+        <h3>Small-merchant fee by large acquirer, Sep-2026 quarter</h3>
+        <p class="ot-small">Average merchant service fee as a share of card value, for the 12 large acquirers that report small merchants.</p>
+        <div class="abars" id="msf" role="group" aria-label="Small-merchant fee by acquirer, per cent of card value"></div>
+        <p class="ot-pkey"><span><i class="k-tgt"></i>Median of the 12, 1.03%</span><span><i class="k-tgt" style="background:var(--bar-4)"></i>Single-rate plan in the model, 1.4%</span></p>
+        <p class="ot-small">Source: RBA table C10, first release. Company names shortened.</p>
+      </div>
+      <div class="sub">
+        <h3>Card-present interchange before the reform, against the new caps</h3>
+        <p class="ot-small">Bar: average rate in the Sep-2026 quarter. Line: new cap.</p>
+        <div id="ifx" role="group" aria-label="Effective card-present interchange before the reform and the new caps" style="display:grid;gap:16px"></div>
+        <p class="ot-small">Source: RBA table C12 and the Conclusions Paper, chapter 3. Rates are network averages across all merchants.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method" aria-labelledby="h-method">
+  <div class="on-table"><h2 id="h-method">How it was built</h2></div>
+  <div class="method">
+    <div class="pipe-piece ot-lit ot-piece pad">
+      <span class="ot-tape" aria-hidden="true"></span>
+      <h3>From five RBA tables to one page</h3>
+      <ol class="pipe" aria-label="Pipeline, in order">
+        <li><b>RBA tables</b>C1.1, C2.1, C3, C10 and C12, saved as raw CSV.<small>Snapshot 1 Dec 2026</small></li>
+        <li><b>DuckDB SQL</b>Six scripts: load, card mix trends with window functions, interchange and fees, model inputs, scenarios, sensitivity.</li>
+        <li><b>CSV marts</b>One file per result table, exported from DuckDB for the model and the dashboards.</li>
+        <li><b>Model and dashboards</b>Excel and Google Sheets model: Inputs, Model, XLOOKUP Lookup, 27 Scenarios, pivot, tornado. Tableau Public and Power BI.</li>
+        <li><b>Memo</b>One page for sales and partnership leads.</li>
+      </ol>
+      <ul class="ot-sk" aria-label="Skills shown">
+        <li>Problem framing</li><li>Stakeholder analysis</li><li>Requirements</li><li>User stories</li><li>Process modelling</li><li>Data sourcing</li><li>SQL (DuckDB)</li><li>Python</li><li>Financial modelling</li><li>Scenario and sensitivity analysis</li><li>Tableau and Power BI</li><li>Verification</li><li>Recommendation memo</li>
+      </ul>
+    </div>
+    <div class="v1 ot-lit ot-piece pad">
+      <p class="ot-lead-n"><b>27 of 27</b>scenarios match</p>
+      <p class="ot-fine">The Excel model gives the same result as the SQL engine on all 27 core scenarios.</p>
+    </div>
+    <div class="v2 ot-lit ot-piece pad">
+      <p class="ot-lead-n"><b>A$1.07bn</b>a year, national saving built bottom-up</p>
+      <p class="ot-fine">The RBA's own figure is about A$910m a year. My number is an upper bound, 18% higher, because it includes commercial credit, whose cap stays at 0.8%.</p>
+    </div>
+  </div>
+</section>
+
+<section id="process" aria-labelledby="h-proc">
+  <div class="ot-sheet">
+    <header><h2 id="h-proc">Process and user stories</h2></header>
+    <h3>Merchant payment flow, as-is and to-be</h3>
+    <p class="ot-lede">Six steps. As-is runs to 30 Sep 2026. To-be starts on 1 Oct 2026, with the foreign-card cap and new statements from 1 Apr 2027. Every step changes.</p>
+    <div class="flow">
+<div class="st"><div class="who"><span>1. Customer</span><span class=ot-badge>Changes</span></div><div><span class="k">As-is</span>Sees menu price; may face a 1-1.5% card surcharge at the till</div><div><span class="k">To-be</span>Sees one all-in price; no surcharge on eftpos, Mastercard, Visa</div><div><span class="k">Sales or onboarding touchpoint</span>None</div></div>
+<div class="st"><div class="who"><span>2. Café POS / terminal</span><span class=ot-badge>Changes</span></div><div><span class="k">As-is</span>Adds surcharge (often same rate for all cards)</div><div><span class="k">To-be</span>Surcharge function switched off; optional discount for preferred methods</div><div><span class="k">Sales or onboarding touchpoint</span>Onboarding: terminal settings check</div></div>
+<div class="st"><div class="who"><span>3. Acquirer / PSP</span><span class=ot-badge>Changes</span></div><div><span class="k">As-is</span>Charges MSF; single-rate plan blends debit, credit, foreign</div><div><span class="k">To-be</span>Interchange caps lower (domestic 1 Oct 2026, foreign 1 Apr 2027); MSF should fall if passed on</div><div><span class="k">Sales or onboarding touchpoint</span>Sales: proactive repricing call</div></div>
+<div class="st"><div class="who"><span>4. Monthly statement</span><span class=ot-badge>Changes</span></div><div><span class="k">As-is</span>Total fees, limited breakdown</div><div><span class="k">To-be</span>Breakdown domestic vs foreign and CP vs CNP (from 1 Apr 2027)</div><div><span class="k">Sales or onboarding touchpoint</span>Onboarding: statement explainer (US-05)</div></div>
+<div class="st"><div class="who"><span>5. Public data</span><span class=ot-badge>Changes</span></div><div><span class="k">As-is</span>No acquirer-level fee data</div><div><span class="k">To-be</span>Large acquirers publish small-merchant MSF from 30 Oct 2026 and the RBA republishes it in table C10; pass-through from 30 Jan 2027</div><div><span class="k">Sales or onboarding touchpoint</span>Sales: benchmark comparison (US-02)</div></div>
+<div class="st"><div class="who"><span>6. Café owner query</span><span class=ot-badge>Changes</span></div><div><span class="k">As-is</span>Calls provider about fees or surcharge rules</div><div><span class="k">To-be</span>Calls about price changes and whether savings were passed on</div><div><span class="k">Sales or onboarding touchpoint</span>Sales: cost calculator (US-01, US-03)</div></div>
+    </div>
+    <div class="sub">
+      <h3>Stakeholders</h3>
+      <div class="scroll"><table class="tbl" style="min-width:640px">
+        <thead><tr><th scope="col">Stakeholder</th><th scope="col">What they care about</th><th scope="col">Impact of the reform</th><th scope="col">Decision this analysis supports</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Payments provider sales &amp; partnership leads (primary reader)</th><td>Win and keep SME merchants; explain pricing simply</td><td>Must re-explain pricing; &#x27;zero-cost&#x27; plans that relied on surcharging stop working; new public fee data</td><td>Which merchants to prioritise; what to say; how to use transparency</td></tr>
+<tr><th scope="row">Sydney café owner</th><td>Margin, simple pricing, fewer complaints at the till</td><td>Loses surcharge revenue if it surcharged; small interchange saving if passed on</td><td>Whether to raise prices, review plan or switch provider</td></tr>
+<tr><th scope="row">Consumers</th><td>Final price, no surprise fees</td><td>No surcharge on designated cards; advertised prices may rise at surchargers</td><td>None directly (context for merchant messaging)</td></tr>
+<tr><th scope="row">Acquirers / PSPs</th><td>Margin, implementation cost, pass-through scrutiny</td><td>~A$25m industry cost; must publish MSF and pass-through</td><td>Repricing and pass-through communication</td></tr>
+<tr><th scope="row">Card networks and issuers</th><td>Interchange revenue, scheme fees</td><td>Issuer interchange revenue down ~A$660m a year</td><td>Context only</td></tr>
+<tr><th scope="row">RBA (Payments System Board)</th><td>Efficiency, competition, pass-through</td><td>Requires acquirer pass-through to be made public by 30 Jan 2027 and monitors it</td><td>Context: regulatory pressure on full pass-through</td></tr>
+        </tbody></table></div>
+    </div>
+    <div class="sub">
+      <h3>User stories for a merchant card-cost calculator</h3>
+      <p class="ot-lede">Five stories with MoSCoW priority. Open a story to read its acceptance criteria.</p>
+      <div class="stories">
+<article class="ot-q"><div class="ot-top"><span class="ot-id">US-01</span><span class="ot-badge ot-badge--area">Sales rep</span><span class="ot-badge ot-badge--p1">Must</span></div>
+<p>As a sales rep, I want to enter a café&#x27;s turnover, card share and current surcharge and see its annual card-cost change, so that I can explain the new pricing in one conversation.</p><p class="ot-why">Links to REQ-01, REQ-04</p>
+<details><summary>Acceptance criteria</summary><dl><dt>Given</dt><dd>turnover, card share and prior surcharge are entered</dd><dt>When</dt><dd>I press Calculate</dd><dt>Then</dt><dd>The tool shows net annual change, change per order and the price rise needed, matching the Model sheet to the dollar; and missing inputs show a clear error.</dd></dl></details></article>
+<article class="ot-q"><div class="ot-top"><span class="ot-id">US-02</span><span class="ot-badge ot-badge--area">Sales rep</span><span class="ot-badge ot-badge--p1">Must</span></div>
+<p>As a sales rep, I want to compare a prospect&#x27;s current MSF with the published median for small merchants, so that I can show whether they are overpaying.</p><p class="ot-why">Links to REQ-05</p>
+<details><summary>Acceptance criteria</summary><dl><dt>Given</dt><dd>the merchant&#x27;s current MSF</dd><dt>When</dt><dd>the comparison loads</dd><dt>Then</dt><dd>It shows the latest RBA C10 median, min and max with the quarter label, and the A$ a year difference at their card sales.</dd></dl></details></article>
+<article class="ot-q"><div class="ot-top"><span class="ot-id">US-03</span><span class="ot-badge ot-badge--area">Café owner</span><span class="ot-badge ot-badge--p2">Should</span></div>
+<p>As a café owner who used to surcharge, I want to see how much to raise menu prices to keep my margin, so that I can reprice once instead of guessing.</p><p class="ot-why">Links to REQ-04</p>
+<details><summary>Acceptance criteria</summary><dl><dt>Given</dt><dd>my prior surcharge and average ticket</dd><dt>When</dt><dd>I view the result</dd><dt>Then</dt><dd>I see the % price rise and the cents per average order, with a note that discounts for other payment methods are still allowed.</dd></dl></details></article>
+<article class="ot-q"><div class="ot-top"><span class="ot-id">US-04</span><span class="ot-badge ot-badge--area">Partnerships manager</span><span class="ot-badge ot-badge--p2">Should</span></div>
+<p>As a partnerships manager, I want a list of merchant segments ranked by expected cost change, so that I can prioritise partner campaigns (e.g. hospitality associations).</p><p class="ot-why">Links to REQ-08</p>
+<details><summary>Acceptance criteria</summary><dl><dt>Given</dt><dd>the 81 scenario rows</dd><dt>When</dt><dd>I filter by surcharge level and card share</dd><dt>Then</dt><dd>Segments are ranked by A$ change and the export is a CSV that opens in Excel.</dd></dl></details></article>
+<article class="ot-q"><div class="ot-top"><span class="ot-id">US-05</span><span class="ot-badge ot-badge--area">Onboarding specialist</span><span class="ot-badge ">Could</span></div>
+<p>As an onboarding specialist, I want the new merchant statement fields (domestic vs foreign, card-present vs online, interchange passed on) explained on one screen, so that new merchants understand their first statement after 1 Apr 2027.</p><p class="ot-why">Links to REQ-09</p>
+<details><summary>Acceptance criteria</summary><dl><dt>Given</dt><dd>a sample statement</dd><dt>When</dt><dd>I open the explainer</dd><dt>Then</dt><dd>Each new field required by the RBA has a one-line plain-English definition and an example value, and the screen passes a readability check (grade 8 or lower).</dd></dl></details></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="memo" aria-labelledby="h-memo">
+  <article class="memo ot-lit ot-piece">
+    <span class="ot-tape" aria-hidden="true"></span>
+<h2 id="h-memo">Memo: how an SME payments provider should respond to the card surcharge ban</h2>
+<p class="meta"><span><b>To:</b> Sales and partnership leads, SME payments provider (written with KPay Australia in mind)</span><span><b>From:</b> Owen Tsai, Business Analyst portfolio project</span><span><b>Date:</b> 1 December 2026</span><span><b>Data:</b> Public RBA data only (Conclusions Paper, March 2026; statistical tables C1.1, C2.1, C3, C10, C12 to September 2026). No KPay data is used.</span></p>
+<h3>Answer in one line</h3>
+<p>Small merchants that used to add a 1% card surcharge now pay more for card acceptance in all 27 scenarios tested, about A$4,300 a year for the illustrative merchant in this memo, because the surcharge revenue they lost is about ten times the full interchange saving they can gain; the best sales opening is a plan and pricing review, which is worth 3.8 times the reform saving (2.5 times if the merchant's 1.4% includes GST).</p>
+<h3>Three numbers</h3>
+<ol>
+<li><strong>A$4,279 a year (+0.87% on prices).</strong> Illustrative merchant, modelled on a Sydney café: A$500k turnover, 90% card, 1.4% single-rate plan, 1% surcharge before 1 Oct 2026, half of the interchange saving passed on. It loses A$4,500 of surcharge revenue and gains A$221 of lower fees. Keeping profit unchanged needs a 0.87% price rise, about 17 cents on a A$20 order. Across the 27 core scenarios the change is A$1,803 to A$9,500 a year.</li>
+<li><strong>0.10 percentage points.</strong> The wholesale (interchange) saving on this merchant's card mix (59.7% debit, 37.1% credit, 3.2% foreign cards) is 0.098pp of card sales, or A$442 a year if fully passed on. If the merchant paid close to the old caps, the saving rises to 0.23pp (A$1,052). Debit saves nothing in the base case, because the average debit rate (0.09%) is already below the new 0.16% cap; the saving comes from credit (cap 0.8% to 0.3%) and foreign cards (new 1.0% cap from 1 Apr 2027).</li>
+<li><strong>0.68 percentage points.</strong> Small-merchant fees across 12 large acquirers range from 0.79% to 1.47% (median 1.03%, RBA C10, Sep-2026 quarter). Moving the illustrative merchant from a 1.4% plan to the median saves A$1,688 a year, 3.8 times the reform saving. C10 fees exclude GST and terminal hire, so the 1.4% is taken as excluding GST, in line with Checkout.com, Worldpay and Square (1.38% to 1.47%). If the merchant's 1.4% includes GST, the saving is about A$1,115 (2.5 times).</li>
+</ol>
+<h3>Three recommendations</h3>
+<ol>
+<li><strong>Lead with a "surcharge-to-price" conversation for merchants that surcharged.</strong> Give sales reps a one-screen calculator (turnover, card share, old surcharge) that shows the annual change and the menu price rise needed. Merchants feel this cost now, and a rep who explains it first earns the conversation.</li>
+<li><strong>Prioritise three segments:</strong> (a) card-heavy hospitality merchants that surcharged (largest cost increase, most urgent); (b) small merchants on single-rate plans with the largest estimated annual saving after all costs (fee basis, terminal and switching costs); (c) tourist-area merchants, where the new foreign-card cap from 1 Apr 2027 adds savings worth showing.</li>
+<li><strong>Turn the new transparency rules into a selling point.</strong> Large acquirers publish their small-merchant fees from 30 Oct 2026 (the RBA republishes them in Statistical Table C10), pass-through from 30 Jan 2027, and statements show domestic vs foreign and card-present vs online from 1 Apr 2027. Propose a defined, auditable pass-through policy (agreed with finance and the acquiring partner first), add a "savings passed on" line to the statement, and use the published RBA benchmark in pitches.</li>
+</ol>
+<p class="ot-fine">The memo's limitations are listed in the next section.</p>
+  </article>
+</section>
+
+<section id="sources" aria-labelledby="h-src">
+  <div class="ot-sheet">
+    <header><h2 id="h-src">Limitations and sources</h2></header>
+    <h3>Limitations</h3>
+    <ul class="lims">
+<li>All amounts exclude GST. The model leaves out the fee the merchant paid on the surcharge itself (about A$63 a year), so the true change in the base case is slightly smaller (A$4,216).</li>
+<li>"Before" interchange rates are network averages across all merchants, so the base case understates savings for small merchants; the high case uses the old caps.</li>
+<li>Annual steady state with all caps in force; no change in customer behaviour or card mix after surcharges end.</li>
+<li>Consumer cards only; commercial credit (cap stays 0.8%) and American Express are excluded, and C12's domestic credit rates do not separate consumer and commercial cards, so they are proxies. Debit is modelled as a percentage of value, a simplification: some debit transactions (for example fixed-cents pricing) sit above the new cap.</li>
+<li>C12 and C10 have one quarter of data so far (Jul-Sep 2026). Re-run the pipeline when new quarters are published.</li>
+<li>Surcharge level (0%, 1%, 1.5%) and pass-through are assumptions; these sources do not give a representative pre-ban surcharge rate for Sydney cafés. 85% of small merchants did not surcharge, and for them the reform is a small saving (A$0 to A$934 a year in the scenarios).</li>
+    </ul>
+    <div class="sub">
+      <h3>Sources</h3>
+      <p class="ot-lede">All accessed 1 Dec 2026, Sydney time.</p>
+      <ul class="srcs">
+<li><b>RBA, Review of Merchant Card Payment Costs and Surcharging: Conclusions Paper (March 2026)</b><span class="ot-small">Used for: Caps before/after, merchant fee levels, card mix at merchant level</span><a href="https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/" rel="noopener">https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/</a></li>
+<li><b>Conclusions Paper: Executive Summary</b><span class="ot-small">Used for: Decisions, A$910m saving, A$1.8bn/A$1.6bn surcharges, A$25m PSP cost</span><a href="https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/executive-summary.html" rel="noopener">https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/executive-summary.html</a></li>
+<li><b>Conclusions Paper: 8. Impact and Implementation</b><span class="ot-small">Used for: Effective dates (Table 10), stakeholder impacts, A$660m issuer revenue</span><a href="https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/impact-and-implementation.html" rel="noopener">https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/impact-and-implementation.html</a></li>
+<li><b>Conclusions Paper: FAQs</b><span class="ot-small">Used for: Discounts still allowed; dates for merchants</span><a href="https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/faqs/index.html" rel="noopener">https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/faqs/index.html</a></li>
+<li><b>RBA statistical tables: Payments System</b><span class="ot-small">Used for: Download page for C tables</span><a href="https://www.rba.gov.au/statistics/tables/#payments-system" rel="noopener">https://www.rba.gov.au/statistics/tables/#payments-system</a></li>
+<li><b>C1.1 Credit and Charge Cards: Original Series: Aggregate Data</b><span class="ot-small">Used for: Credit purchases; value acquired in Australia incl. overseas-issued</span><a href="https://www.rba.gov.au/statistics/tables/csv/c1.1-aggregate.csv" rel="noopener">https://www.rba.gov.au/statistics/tables/csv/c1.1-aggregate.csv</a></li>
+<li><b>C2.1 Debit Cards: Original Series</b><span class="ot-small">Used for: Debit purchases; value acquired in Australia incl. overseas-issued</span><a href="https://www.rba.gov.au/statistics/tables/csv/c2.1-aggregate.csv" rel="noopener">https://www.rba.gov.au/statistics/tables/csv/c2.1-aggregate.csv</a></li>
+<li><b>C3 Average Merchant Fees for Debit, Credit and Charge Cards</b><span class="ot-small">Used for: MSF by card type, quarterly</span><a href="https://www.rba.gov.au/statistics/tables/csv/c3-data.csv" rel="noopener">https://www.rba.gov.au/statistics/tables/csv/c3-data.csv</a></li>
+<li><b>C10 Large Acquirer Merchant Service Fees</b><span class="ot-small">Used for: MSF by acquirer and merchant size, Sep-2026 quarter (first release)</span><a href="https://www.rba.gov.au/statistics/tables/csv/c10-data.csv" rel="noopener">https://www.rba.gov.au/statistics/tables/csv/c10-data.csv</a></li>
+<li><b>C12 Interchange Fees: Visa</b><span class="ot-small">Used for: Effective interchange by card type and channel</span><a href="https://www.rba.gov.au/statistics/tables/csv/c12-interchange-fees---visa.csv" rel="noopener">https://www.rba.gov.au/statistics/tables/csv/c12-interchange-fees---visa.csv</a></li>
+<li><b>C12 Interchange Fees: Mastercard</b><span class="ot-small">Used for: As above</span><a href="https://www.rba.gov.au/statistics/tables/csv/c12-interchange-fees---mastercard.csv" rel="noopener">https://www.rba.gov.au/statistics/tables/csv/c12-interchange-fees---mastercard.csv</a></li>
+<li><b>C12 Interchange Fees: eftpos</b><span class="ot-small">Used for: As above (debit)</span><a href="https://www.rba.gov.au/statistics/tables/csv/c12-interchange-fees---eftpos.csv" rel="noopener">https://www.rba.gov.au/statistics/tables/csv/c12-interchange-fees---eftpos.csv</a></li>
+      </ul>
+    </div>
+    <details class="fold sub">
+      <summary>Figure register: 18 figures taken from RBA documents</summary>
+      <div class="scroll"><table class="tbl" style="min-width:720px">
+        <thead><tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Model use</th><th scope="col">Source</th><th scope="col">Effective</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+<tr><th scope="row">New debit &amp; prepaid interchange cap (domestic)</th><td>8c or 0.16%; benchmark 8c retained</td><td>After case (P12)</td><td>S01</td><td>1 Oct 2026</td><td>FACT. Halved vs Consultation Paper proposal (6c / 0.12%)</td></tr>
+<tr><th scope="row">New consumer credit interchange cap (domestic)</th><td>0.3%; benchmark abolished</td><td>After case (P10)</td><td>S01</td><td>1 Oct 2026</td><td>FACT. Commercial credit stays 0.8% (Policy 3)</td></tr>
+<tr><th scope="row">Old debit &amp; prepaid cap</th><td>10c or 0.2%; benchmark 8c</td><td>Before case, high value of P11</td><td>S01</td><td>to 30 Sep 2026</td><td>FACT</td></tr>
+<tr><th scope="row">Old credit cap</th><td>0.8%; benchmark 0.5%</td><td>Before case, high value of P09</td><td>S01</td><td>to 30 Sep 2026</td><td>FACT</td></tr>
+<tr><th scope="row">Foreign-issued card interchange cap</th><td>1.0% (previously unregulated)</td><td>After case (P14)</td><td>S01</td><td>1 Apr 2027</td><td>FACT</td></tr>
+<tr><th scope="row">Average card cost by merchant type</th><td>Small single-rate 1.4%; small unblended 0.9%; large 0.6%</td><td>Before MSF (P08), plan review</td><td>S01</td><td>2024/25 data</td><td>FACT</td></tr>
+<tr><th scope="row">Small-merchant MSF across 12 large acquirers</th><td>0.79% to 1.47%, median 1.03%</td><td>P08 high, P16</td><td>S11</td><td>Jul-Sep 2026</td><td>DERIVED (SQL 03)</td></tr>
+<tr><th scope="row">Savings and costs</th><td>Merchants ~A$910m a year lower wholesale costs; issuers -A$660m a year; PSP cost ~A$25m</td><td>Memo context; cross-check (REQ-07)</td><td>S02, S03</td><td>annual</td><td>FACT</td></tr>
+<tr><th scope="row">Transparency dates</th><td>Acquirer MSF published by 30 Oct 2026; pass-through by 30 Jan 2027; richer merchant statements from 1 Apr 2027</td><td>Recommendations</td><td>S03</td><td>see value</td><td>FACT</td></tr>
+<tr><th scope="row">Pre-ban surcharge level</th><td>Not published in the Conclusions Paper</td><td>P07 = 1.0% base, 0% and 1.5% tested</td><td>S00</td><td>n/a</td><td>ASSUMPTION: these sources do not give a representative pre-ban rate for Sydney cafés; RBA gives 16% of merchants surcharging, A$1.8bn total</td></tr>
+<tr><th scope="row">Debit : credit : foreign mix (card value acquired in Australia)</th><td>59.7% : 37.1% : 3.2% (12 months to Sep 2026)</td><td>P04-P06</td><td>S08, S09</td><td>Oct-25 to Sep-26</td><td>DERIVED (SQL 02); replaces the brief&#x27;s placeholder 60 : 35 : 5</td></tr>
+<tr><th scope="row">Merchants that surcharge</th><td>16% of merchants (2024/25); 85% of small and 89% of large merchants do not</td><td>P07 low case, targeting</td><td>S01, S03</td><td>2024/25</td><td>FACT</td></tr>
+<tr><th scope="row">Surcharges paid</th><td>A$1.8bn a year in total, A$1.6bn by consumers</td><td>Memo context</td><td>S02</td><td>annual</td><td>FACT</td></tr>
+<tr><th scope="row">Small merchants on unblended plans</th><td>19%</td><td>Assumption that the café is on a single-rate plan</td><td>S01</td><td>2024/25</td><td>FACT</td></tr>
+<tr><th scope="row">Merchant-level debit share of card payments</th><td>66.1% (non-surcharging) vs 67.8% (surcharging)</td><td>P05 low value</td><td>S01</td><td>2024/25</td><td>FACT</td></tr>
+<tr><th scope="row">Foreign-issued cards</th><td>~3% of card transactions, ~20% of interchange paid by merchants</td><td>P06 context</td><td>S01</td><td>recent</td><td>FACT</td></tr>
+<tr><th scope="row">Weighted-average domestic debit interchange</th><td>~6 cents per transaction</td><td>P11 base (debit saving ~0)</td><td>S01</td><td>recent</td><td>FACT</td></tr>
+<tr><th scope="row">Debit vs credit interchange gap</th><td>From 0.4pp to ~0.25pp</td><td>Memo context</td><td>S03</td><td>after reform</td><td>FACT</td></tr>
+        </tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<footer class="foot"><p>Public data only. RBA statistical tables snapshot 1 Dec 2026. Not affiliated with KPay or the RBA.</p></footer>
+</main>
+</div>
+
+<script>
+(function () {
+"use strict";
+var D = {"base":{"turnover":500000.0,"card_share":0.9,"avg_ticket":20.0,"surcharge":0.01,"pass_through":0.5,"msf_before":0.014,"mix_credit":0.3708627784341464,"mix_foreign":0.0322444727411819,"if_credit_before":0.0049884266414062,"if_debit_before":0.0008829067291426,"if_foreign_before":0.0176101058223323},"high":{"if_credit_before":0.008,"if_debit_before":0.002},"sc":[[250000.0,0.8,0.0,0.0,0.0,0.0],[250000.0,0.8,0.5,0.0,-98.28,-0.000397],[250000.0,0.8,1.0,0.0,-196.56,-0.000795],[250000.0,0.9,0.0,0.0,0.0,0.0],[250000.0,0.9,0.5,0.0,-110.57,-0.000448],[250000.0,0.9,1.0,0.0,-221.13,-0.000895],[250000.0,0.95,0.0,0.0,0.0,0.0],[250000.0,0.95,0.5,0.0,-116.71,-0.000473],[250000.0,0.95,1.0,0.0,-233.42,-0.000945],[500000.0,0.8,0.0,0.0,0.0,0.0],[500000.0,0.8,0.5,0.0,-196.56,-0.000397],[500000.0,0.8,1.0,0.0,-393.13,-0.000795],[500000.0,0.9,0.0,0.0,0.0,0.0],[500000.0,0.9,0.5,0.0,-221.13,-0.000448],[500000.0,0.9,1.0,0.0,-442.27,-0.000895],[500000.0,0.95,0.0,0.0,0.0,0.0],[500000.0,0.95,0.5,0.0,-233.42,-0.000473],[500000.0,0.95,1.0,0.0,-466.84,-0.000945],[1000000.0,0.8,0.0,0.0,0.0,0.0],[1000000.0,0.8,0.5,0.0,-393.13,-0.000397],[1000000.0,0.8,1.0,0.0,-786.25,-0.000795],[1000000.0,0.9,0.0,0.0,0.0,0.0],[1000000.0,0.9,0.5,0.0,-442.27,-0.000448],[1000000.0,0.9,1.0,0.0,-884.54,-0.000895],[1000000.0,0.95,0.0,0.0,0.0,0.0],[1000000.0,0.95,0.5,0.0,-466.84,-0.000473],[1000000.0,0.95,1.0,0.0,-933.68,-0.000945],[250000.0,0.8,0.0,0.01,2000.0,0.008091],[250000.0,0.8,0.5,0.01,1901.72,0.00769],[250000.0,0.8,1.0,0.01,1803.44,0.00729],[250000.0,0.9,0.0,0.01,2250.0,0.009115],[250000.0,0.9,0.5,0.01,2139.43,0.008663],[250000.0,0.9,1.0,0.01,2028.87,0.008212],[250000.0,0.95,0.0,0.01,2375.0,0.009628],[250000.0,0.95,0.5,0.01,2258.29,0.009151],[250000.0,0.95,1.0,0.01,2141.58,0.008674],[500000.0,0.8,0.0,0.01,4000.0,0.008091],[500000.0,0.8,0.5,0.01,3803.44,0.00769],[500000.0,0.8,1.0,0.01,3606.87,0.00729],[500000.0,0.9,0.0,0.01,4500.0,0.009115],[500000.0,0.9,0.5,0.01,4278.87,0.008663],[500000.0,0.9,1.0,0.01,4057.73,0.008212],[500000.0,0.95,0.0,0.01,4750.0,0.009628],[500000.0,0.95,0.5,0.01,4516.58,0.009151],[500000.0,0.95,1.0,0.01,4283.16,0.008674],[1000000.0,0.8,0.0,0.01,8000.0,0.008091],[1000000.0,0.8,0.5,0.01,7606.87,0.00769],[1000000.0,0.8,1.0,0.01,7213.75,0.00729],[1000000.0,0.9,0.0,0.01,9000.0,0.009115],[1000000.0,0.9,0.5,0.01,8557.73,0.008663],[1000000.0,0.9,1.0,0.01,8115.46,0.008212],[1000000.0,0.95,0.0,0.01,9500.0,0.009628],[1000000.0,0.95,0.5,0.01,9033.16,0.009151],[1000000.0,0.95,1.0,0.01,8566.32,0.008674],[250000.0,0.8,0.0,0.015,3000.0,0.012136],[250000.0,0.8,0.5,0.015,2901.72,0.011734],[250000.0,0.8,1.0,0.015,2803.44,0.011332],[250000.0,0.9,0.0,0.015,3375.0,0.013672],[250000.0,0.9,0.5,0.015,3264.43,0.013218],[250000.0,0.9,1.0,0.015,3153.87,0.012765],[250000.0,0.95,0.0,0.015,3562.5,0.014442],[250000.0,0.95,0.5,0.015,3445.79,0.013962],[250000.0,0.95,1.0,0.015,3329.08,0.013483],[500000.0,0.8,0.0,0.015,6000.0,0.012136],[500000.0,0.8,0.5,0.015,5803.44,0.011734],[500000.0,0.8,1.0,0.015,5606.87,0.011332],[500000.0,0.9,0.0,0.015,6750.0,0.013672],[500000.0,0.9,0.5,0.015,6528.87,0.013218],[500000.0,0.9,1.0,0.015,6307.73,0.012765],[500000.0,0.95,0.0,0.015,7125.0,0.014442],[500000.0,0.95,0.5,0.015,6891.58,0.013962],[500000.0,0.95,1.0,0.015,6658.16,0.013483],[1000000.0,0.8,0.0,0.015,12000.0,0.012136],[1000000.0,0.8,0.5,0.015,11606.87,0.011734],[1000000.0,0.8,1.0,0.015,11213.75,0.011332],[1000000.0,0.9,0.0,0.015,13500.0,0.013672],[1000000.0,0.9,0.5,0.015,13057.73,0.013218],[1000000.0,0.9,1.0,0.015,12615.46,0.012765],[1000000.0,0.95,0.0,0.015,14250.0,0.014442],[1000000.0,0.95,0.5,0.015,13783.16,0.013962],[1000000.0,0.95,1.0,0.015,13316.32,0.013483]],"tor":[["P07",0.0,0.015,-221.13,6528.87,4278.87,6750.0],["P01",250000.0,1000000.0,2139.43,8557.73,4278.87,6418.3],["P02",0.8,0.95,3803.44,4516.58,4278.87,713.14],["P15",0.0,1.0,4500.0,4057.73,4278.87,442.27],["P09",0.004627,0.008,4309.06,4027.57,4278.87,281.49],["P06",0.01,0.1,4316.95,4162.85,4278.87,154.1],["P05",0.307,0.45,4307.44,4243.46,4278.87,63.98],["P11",0.000548,0.002,4278.87,4225.15,4278.87,53.72],["P13",0.016176,0.018524,4289.27,4272.23,4278.87,17.04],["P08",0.009,0.0147,4278.87,4278.87,4278.87,0.0],["P03",15.0,25.0,4278.87,4278.87,4278.87,0.0]],"deb":[[2002,0.2918],[2003,0.2919],[2004,0.2999],[2005,0.3174],[2006,0.328],[2007,0.3407],[2008,0.3388],[2009,0.3629],[2010,0.3765],[2011,0.3941],[2012,0.4277],[2013,0.4164],[2014,0.4242],[2015,0.4406],[2016,0.4548],[2017,0.476],[2018,0.4979],[2019,0.5062],[2020,0.5739],[2021,0.5883],[2022,0.5798],[2023,0.587],[2024,0.5899],[2025,0.5867],[2026,0.5942]],"msf":[["Square",0.0147],["Worldpay",0.0146],["Checkout.com",0.0138],["Adyen",0.0116],["Stripe",0.0116],["Tyro",0.0108],["ANZ Worldline",0.0097],["Windcave",0.0091],["Fiserv (First Data)",0.009],["NAB",0.0087],["Commonwealth Bank",0.0086],["Westpac",0.0079]],"msfMedian":0.01025,"ifx":[{"label":"Domestic credit","before":0.0049884266414062,"cap":0.003,"note":"Cap in force from 1 Oct 2026."},{"label":"Domestic debit","before":0.0008829067291426,"cap":0.0016,"note":""},{"label":"Foreign cards","before":0.0176101058223323,"cap":0.01,"note":"Cap starts 1 Apr 2027."}]};
+
+/*calc-start*/
+var CAPS = { credit: 0.003, debit: 0.0016, foreign: 0.010 };
+var MEDIAN_SMALL_MSF = 0.01025;
+function cafeModel(p) {
+  var cardSales = p.turnover * p.card_share;
+  var mixDebit = 1 - p.mix_credit - p.mix_foreign;
+  var sCredit = Math.max(0, p.if_credit_before - CAPS.credit);
+  var sDebit = Math.max(0, p.if_debit_before - CAPS.debit);
+  var sForeign = Math.max(0, p.if_foreign_before - CAPS.foreign);
+  var savingRate = p.mix_credit * sCredit + mixDebit * sDebit + p.mix_foreign * sForeign;
+  var msfAfter = p.msf_before - p.pass_through * savingRate;
+  var msfPaidBefore = cardSales * p.msf_before;
+  var surchargeBefore = cardSales * p.surcharge;
+  var netBefore = msfPaidBefore - surchargeBefore;
+  var netAfter = cardSales * msfAfter;
+  var netChange = netAfter - netBefore;
+  var orders = cardSales / p.avg_ticket;
+  return {
+    card_sales: cardSales, mix_debit: mixDebit, saving_rate: savingRate, msf_after: msfAfter,
+    msf_paid_before: msfPaidBefore, surcharge_before: surchargeBefore,
+    net_before: netBefore, net_after: netAfter, net_change: netChange,
+    price_rise: netChange / (p.turnover * (1 - p.card_share * msfAfter)),
+    per_card_order: orders > 0 ? netChange / orders : 0, orders: orders,
+    saving_passed: cardSales * p.pass_through * savingRate,
+    plan_review_saving: cardSales * Math.max(0, p.msf_before - MEDIAN_SMALL_MSF),
+    reform_saving_full: cardSales * savingRate
+  };
+}
+/*calc-end*/
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function n0(v) { return Math.round(Math.abs(v)).toLocaleString("en-AU"); }
+function money(v) { return (Math.round(v) < 0 ? "−" : "") + "A$" + n0(v); }
+function signed(v) { var r = Math.round(v); return (r < 0 ? "−" : r > 0 ? "+" : "") + "A$" + n0(v); }
+function trim(s) { return s.indexOf(".") < 0 ? s : s.replace(/0+$/, "").replace(/\.$/, ""); }
+function pct(v, d) { return (v * 100).toFixed(d) + "%"; }
+function pctAuto(v) { var p = v * 100; return trim(p.toFixed(p < 1 ? 3 : p < 10 ? 2 : 1)) + "%"; }
+function kmoney(v) { return v >= 1e6 ? "A$" + trim((v / 1e6).toFixed(2)) + "m" : "A$" + Math.round(v / 1e3) + "k"; }
+
+/* ---------- calculator ---------- */
+var CTL = {
+  turnover: function (v) { return "A$" + Math.round(v).toLocaleString("en-AU"); },
+  card_share: function (v) { return pct(v, 0); },
+  surcharge: function (v) { return pct(v, 1); },
+  pass_through: function (v) { return pct(v, 0); },
+  avg_ticket: function (v) { return "A$" + trim(v.toFixed(2)); },
+  msf_before: function (v) { return pct(v, 2); },
+  mix_credit: function (v) { return pct(v, 1); },
+  mix_foreign: function (v) { return pct(v, 1); }
+};
+var SCALE = { turnover: 1, avg_ticket: 1 };
+var state = {}, highCase = false;
+function setBase() {
+  for (var k in D.base) state[k] = D.base[k];
+  highCase = false;
+  Object.keys(CTL).forEach(function (k) {
+    var inp = $("in-" + k), sc = SCALE[k] || 100;
+    inp.value = +(state[k] * sc).toFixed(2);
+  });
+}
+function params() {
+  var p = {}; for (var k in state) p[k] = state[k];
+  if (highCase) { p.if_credit_before = D.high.if_credit_before; p.if_debit_before = D.high.if_debit_before; }
+  return p;
+}
+function more(v, unit) { var r = Math.round(v); return r === 0 ? "No change" : money(Math.abs(v)) + (r > 0 ? " more" : " less") + (unit || ""); }
+function renderCalc() {
+  Object.keys(CTL).forEach(function (k) {
+    var t = CTL[k](state[k]);
+    $("out-" + k).textContent = t;
+    $("in-" + k).setAttribute("aria-valuetext", t);
+  });
+  var p = params(), r = cafeModel(p);
+  $("mix-note").textContent = "Debit is the rest: " + pct(r.mix_debit, 1) + " of card value.";
+  $("case-base").setAttribute("aria-pressed", String(!highCase));
+  $("case-high").setAttribute("aria-pressed", String(highCase));
+  $("case-note").textContent = "Credit " + pctAuto(p.if_credit_before) + ", debit " + pctAuto(p.if_debit_before) + ", foreign cards " + pctAuto(p.if_foreign_before) + " of value. Saving on this card mix: " + (r.saving_rate * 100).toFixed(3) + " percentage points of card sales.";
+  $("o-net").textContent = more(r.net_change, " a year");
+  $("o-net-note").textContent = "Card sales of " + money(r.card_sales) + " a year. Net card cost goes from " + money(r.net_before) + " to " + money(r.net_after) + ".";
+  $("o-month").textContent = more(r.net_change / 12);
+  var cents = r.per_card_order * 100;
+  $("o-order").textContent = Math.abs(cents) < 0.05 ? "No change" : Math.abs(cents).toFixed(1) + " cents " + (cents > 0 ? "more" : "less");
+  $("o-price").textContent = r.price_rise > 0.000005 ? pct(r.price_rise, 2) : r.price_rise < -0.000005 ? "None. Cost falls by " + pct(-r.price_rise, 2) + " of sales" : "None";
+  $("o-pass").textContent = money(r.saving_passed) + " a year";
+  $("o-sur").textContent = money(r.surcharge_before) + " a year";
+  $("o-plan").textContent = money(r.plan_review_saving) + " a year";
+  $("o-reform").textContent = money(r.reform_saving_full) + " a year";
+  var ratio = "";
+  if (r.plan_review_saving <= 0) ratio = "This merchant already pays the median fee or less, so a plan review at the median saves nothing.";
+  else if (r.reform_saving_full > 0) ratio = "The plan review is worth " + (r.plan_review_saving / r.reform_saving_full).toFixed(1) + " times the full reform saving for this merchant.";
+  $("o-ratio").textContent = ratio;
+  $("b-msf0").textContent = money(r.msf_paid_before); $("b-msf1").textContent = money(r.net_after);
+  $("b-sur0").textContent = money(r.surcharge_before); $("b-sur1").textContent = "A$0";
+  $("b-net0").textContent = money(r.net_before); $("b-net1").textContent = money(r.net_after);
+}
+Object.keys(CTL).forEach(function (k) {
+  $("in-" + k).addEventListener("input", function (e) {
+    var sc = SCALE[k] || 100, v = parseFloat(e.target.value) / sc;
+    if (!isFinite(v)) return;
+    state[k] = v;
+    if (k === "mix_credit" && state.mix_credit + state.mix_foreign > 1) { state.mix_foreign = Math.max(0, 1 - state.mix_credit); $("in-mix_foreign").value = +(state.mix_foreign * 100).toFixed(1); }
+    if (k === "mix_foreign" && state.mix_credit + state.mix_foreign > 1) { state.mix_credit = Math.max(0, 1 - state.mix_foreign); $("in-mix_credit").value = +(state.mix_credit * 100).toFixed(1); }
+    renderCalc();
+  });
+});
+$("case-base").addEventListener("click", function () { highCase = false; renderCalc(); });
+$("case-high").addEventListener("click", function () { highCase = true; renderCalc(); });
+$("reset").addEventListener("click", function () { setBase(); renderCalc(); });
+setBase(); renderCalc();
+
+/* ---------- scenarios ---------- */
+var selCard = 0.9, selSur = 0.01;
+var TURN = [250000, 500000, 1000000], PASS = [0, 0.5, 1];
+var scMax = Math.max.apply(null, D.sc.map(function (r) { return Math.abs(r[4]); }));
+function chipRow(host, opts, get, set) {
+  opts.forEach(function (o) {
+    var b = el("button", "ot-chip", o[1]); b.type = "button";
+    b.addEventListener("click", function () { set(o[0]); renderHeat(); });
+    b._v = o[0]; host.appendChild(b);
+  });
+  host._sync = function () { Array.prototype.forEach.call(host.children, function (b) { b.setAttribute("aria-pressed", String(b._v === get())); }); };
+}
+chipRow($("chips-card"), [[0.8, "80%"], [0.9, "90%"], [0.95, "95%"]], function () { return selCard; }, function (v) { selCard = v; });
+chipRow($("chips-sur"), [[0, "None"], [0.01, "1%"], [0.015, "1.5%"]], function () { return selSur; }, function (v) { selSur = v; });
+function renderHeat() {
+  $("chips-card")._sync(); $("chips-sur")._sync();
+  var t = $("heat"); t.textContent = "";
+  var cap = el("caption", "ot-small", "Net change in annual card cost, A$ a year. Columns: share of the interchange saving passed on."); cap.style.captionSide = "bottom"; cap.style.textAlign = "left"; cap.style.paddingTop = "6px";
+  t.appendChild(cap);
+  var hr = el("tr"); var c0 = el("th", null, "Turnover"); c0.scope = "col"; c0.style.textAlign = "left"; hr.appendChild(c0);
+  PASS.forEach(function (p) { var th = el("th", null, pct(p, 0) + " passed on"); th.scope = "col"; hr.appendChild(th); });
+  var thead = el("thead"); thead.appendChild(hr); t.appendChild(thead);
+  var tb = el("tbody"), vals = [];
+  TURN.forEach(function (tv) {
+    var tr = el("tr"), th = el("th", null, kmoney(tv)); th.scope = "row"; tr.appendChild(th);
+    PASS.forEach(function (pv) {
+      var row = D.sc.filter(function (r) { return r[0] === tv && r[1] === selCard && r[2] === pv && r[3] === selSur; })[0];
+      var td = el("td"); vals.push(row[4]);
+      td.style.setProperty("--hc", row[4] < 0 ? "var(--bar-2)" : "var(--bar-4)");
+      td.style.setProperty("--hp", (Math.abs(row[4]) / scMax * 48).toFixed(1));
+      td.appendChild(el("b", null, signed(row[4])));
+      td.appendChild(el("span", null, Math.abs(row[5]) < 0.000005 ? "no price change" : (row[5] > 0 ? "+" : "−") + pct(Math.abs(row[5]), 2) + " on prices"));
+      if (tv === 500000 && pv === 0.5 && selCard === 0.9 && selSur === 0.01) { td.className = "base"; td.appendChild(el("span", null, "illustrative merchant")); }
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+  $("heat-note").textContent = "These nine scenarios run from " + signed(lo) + " to " + signed(hi) + " a year. A plus sign means the merchant pays more. " + (selSur === 0.01 ? "This is part of the 27 core scenarios." : selSur === 0 ? "A merchant that never surcharged only gains the interchange saving that is passed on." : "");
+}
+renderHeat();
+
+/* ---------- tornado ---------- */
+(function () {
+  var NAMES = { P07: "Prior surcharge on card sales", P01: "Annual turnover", P02: "Card share of sales", P15: "Pass-through of interchange saving", P09: "Credit interchange before", P06: "Foreign-card share of card value", P05: "Credit share of card value", P11: "Debit interchange before", P13: "Foreign-card interchange before", P08: "MSF before the reform", P03: "Average ticket" };
+  var all = [], base = D.tor[0][5];
+  D.tor.forEach(function (r) { all.push(r[3], r[4]); });
+  var mn = Math.min(0, Math.min.apply(null, all)), mx = Math.max.apply(null, all);
+  var pad = (mx - mn) * 0.03; mn -= pad; mx += pad;
+  function x(v) { return (v - mn) / (mx - mn) * 100; }
+  function fv(id, v) { return id === "P01" ? kmoney(v) : id === "P03" ? "A$" + v : pctAuto(v); }
+  var host = $("tor");
+  D.tor.forEach(function (r) {
+    var id = r[0], row = el("div"), nm = el("div", "nm", NAMES[id] || id);
+    nm.appendChild(el("span", null, r[6] > 0.5 ? "Swing " + money(r[6]) : "No effect on the net result"));
+    row.appendChild(nm);
+    var trk = el("div", "ot-trk"); trk.setAttribute("aria-hidden", "true");
+    [["lo", r[3]], ["hi", r[4]]].forEach(function (s) {
+      if (Math.abs(s[1] - base) < 0.5) return;
+      var a = Math.min(s[1], base), b = Math.max(s[1], base), seg = el("span", "seg " + s[0]);
+      seg.style.left = x(a) + "%"; seg.style.width = (x(b) - x(a)) + "%"; trk.appendChild(seg);
+    });
+    var tg = el("span", "ot-tgt"); tg.style.left = x(base) + "%"; trk.appendChild(tg);
+    row.appendChild(trk);
+    var ends = el("div", "ends");
+    ends.appendChild(el("span", null, "Low " + fv(id, r[1]) + ": " + signed(r[3])));
+    ends.appendChild(el("span", null, "High " + fv(id, r[2]) + ": " + signed(r[4])));
+    row.appendChild(ends); host.appendChild(row);
+  });
+  var ax = el("div", "axis"); ax.setAttribute("aria-hidden", "true");
+  [0, 2000, 4000, 6000, 8000].forEach(function (v) { var s = el("span", null, "A$" + v.toLocaleString("en-AU")); s.style.left = x(v) + "%"; ax.appendChild(s); });
+  var last = el("div"); last.appendChild(ax); host.appendChild(last);
+})();
+
+/* ---------- debit share line ---------- */
+function svg(tag, attrs, text) { var e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+var first = D.deb[0], lastP = D.deb[D.deb.length - 1], cross = D.deb.filter(function (d) { return d[1] > 0.5; })[0];
+$("deb-note").textContent = "Debit was " + pct(first[1], 1) + " of card purchase value in September " + first[0] + " and " + pct(lastP[1], 1) + " in September " + lastP[0] + ". It first passed half in " + cross[0] + ".";
+function drawDeb() {
+  var host = $("deb"), W = Math.max(280, host.clientWidth || 600), H = W < 520 ? 240 : 300;
+  var m = { l: 40, r: 50, t: 26, b: 28 }, y0 = 0.25, y1 = 0.65;
+  function X(yr) { return m.l + (yr - first[0]) / (lastP[0] - first[0]) * (W - m.l - m.r); }
+  function Y(v) { return m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b); }
+  host.textContent = "";
+  host.setAttribute("aria-label", "Line chart. Debit share of card purchase value rose from " + pct(first[1], 1) + " in September " + first[0] + " to " + pct(lastP[1], 1) + " in September " + lastP[0] + ".");
+  var s = svg("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, "aria-hidden": "true" });
+  [0.3, 0.4, 0.5, 0.6].forEach(function (v) {
+    s.appendChild(svg("line", { "class": "grid", x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }));
+    s.appendChild(svg("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, pct(v, 0)));
+  });
+  var years = W < 520 ? [2002, 2010, 2018, 2026] : [2002, 2006, 2010, 2014, 2018, 2022, 2026];
+  years.forEach(function (yr) { s.appendChild(svg("text", { x: X(yr), y: H - 8, "text-anchor": "middle" }, yr)); });
+  s.appendChild(svg("polyline", { "class": "ln", points: D.deb.map(function (d) { return X(d[0]).toFixed(1) + "," + Y(d[1]).toFixed(1); }).join(" ") }));
+  D.deb.forEach(function (d) { var c = svg("circle", { "class": "pt", cx: X(d[0]), cy: Y(d[1]), r: 3.2 }); c.appendChild(svg("title", {}, d[0] + ": " + pct(d[1], 1))); s.appendChild(c); });
+  s.appendChild(svg("text", { "class": "v", x: X(first[0]) + 2, y: Y(first[1]) + 20, "text-anchor": "start" }, pct(first[1], 1)));
+  s.appendChild(svg("text", { "class": "v", x: X(lastP[0]) + 7, y: Y(lastP[1]) + 4, "text-anchor": "start" }, pct(lastP[1], 1)));
+  s.appendChild(svg("text", { "class": "v", x: X(cross[0]) - 6, y: Y(cross[1]) - 10, "text-anchor": "end" }, pct(cross[1], 1) + " in " + cross[0]));
+  host.appendChild(s);
+}
+drawDeb();
+var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(drawDeb, 120); });
+
+/* ---------- acquirer bars ---------- */
+(function () {
+  var host = $("msf"), max = 0.016;
+  function tgt(v, cls) { var t = el("span", "ot-tgt" + (cls || "")); t.style.left = (v / max * 100) + "%"; return t; }
+  D.msf.forEach(function (r) {
+    var row = el("div", "abar"); row.appendChild(el("span", null, r[0]));
+    var trk = el("div", "ot-trk"), f = el("div", "ot-fill"); f.style.width = (r[1] / max * 100) + "%"; f.style.background = "var(--bar-2)";
+    trk.appendChild(f); trk.appendChild(tgt(D.msfMedian)); trk.appendChild(tgt(0.014, " ot-tgt--b")); trk.setAttribute("aria-hidden", "true");
+    row.appendChild(trk); row.appendChild(el("span", "pct", pct(r[1], 2))); host.appendChild(row);
+  });
+})();
+
+/* ---------- interchange meters ---------- */
+(function () {
+  var host = $("ifx"), max = 0.02;
+  D.ifx.forEach(function (r) {
+    var m = el("div", "ot-mtr"), mh = el("div", "ot-mh");
+    mh.appendChild(el("span", null, r.label)); mh.appendChild(el("b", "ot-num", pct(r.before, 3)));
+    mh.appendChild(el("span", "ot-to ot-num", "cap " + pct(r.cap, 2)));
+    var trk = el("div", "ot-trk"), f = el("div", "ot-fill"); f.style.width = (r.before / max * 100) + "%";
+    var t = el("span", "ot-tgt"); t.style.left = (r.cap / max * 100) + "%"; trk.appendChild(f); trk.appendChild(t); trk.setAttribute("aria-hidden", "true");
+    var gap = r.before - r.cap;
+    var note = gap > 0 ? "Saving of " + (gap * 100).toFixed(3) + " percentage points. " + r.note : "Already " + (-gap * 100).toFixed(3) + " percentage points below the cap, so no saving. " + r.note;
+    m.appendChild(mh); m.appendChild(trk); m.appendChild(el("span", "ot-small", note)); host.appendChild(m);
+  });
+})();
+})();
+</script>

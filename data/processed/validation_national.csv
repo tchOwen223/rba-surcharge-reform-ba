@@ -1,0 +1,5 @@
+card_origin,card_type,value_bn_pa,avg_if_rate_before,est_saving_m_pa,note
+Domestic,Credit,342.308564,0.005259897616818023,773.5823079999999,Upper bound: assumes every rate falls to the cap on average; commercial credit (cap stays 0.8%) not separable in C12
+Domestic,Debit & prepaid,722.145796,0.0008845692982473582,0.0,Upper bound: assumes every rate falls to the cap on average; commercial credit (cap stays 0.8%) not separable in C12
+International,Credit,23.633116,0.01849134071021358,200.67683999999997,Upper bound: assumes every rate falls to the cap on average; commercial credit (cap stays 0.8%) not separable in C12
+International,Debit & prepaid,14.444672,0.016877364885820874,99.34128,Upper bound: assumes every rate falls to the cap on average; commercial credit (cap stays 0.8%) not separable in C12

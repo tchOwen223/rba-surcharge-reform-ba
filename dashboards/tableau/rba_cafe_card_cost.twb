@@ -1,0 +1,1662 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.3.2' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column alias="1.0% surcharge" caption="Surcharge before" datatype='integer' name='[Parameter 1]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+        <calculation class='tableau' formula='2' />
+        <aliases>
+          <alias key='1' value="No surcharge" />
+          <alias key='2' value="1.0% surcharge" />
+          <alias key='3' value="1.5% surcharge" />
+        </aliases>
+        <members>
+          <member alias="No surcharge" value='1' />
+          <member alias="1.0% surcharge" value='2' />
+          <member alias="1.5% surcharge" value='3' />
+        </members>
+      </column>
+      <column alias="Typical (A$500k)" caption="Annual turnover" datatype='integer' name='[Parameter 2]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+        <calculation class='tableau' formula='2' />
+        <aliases>
+          <alias key='1' value="Small (A$250k)" />
+          <alias key='2' value="Typical (A$500k)" />
+          <alias key='3' value="Busy (A$1m)" />
+        </aliases>
+        <members>
+          <member alias="Small (A$250k)" value='1' />
+          <member alias="Typical (A$500k)" value='2' />
+          <member alias="Busy (A$1m)" value='3' />
+        </members>
+      </column>
+      <column alias="90% card" caption="Card share of sales" datatype='integer' name='[Parameter 3]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+        <calculation class='tableau' formula='2' />
+        <aliases>
+          <alias key='1' value="80% card" />
+          <alias key='2' value="90% card" />
+          <alias key='3' value="95% card" />
+        </aliases>
+        <members>
+          <member alias="80% card" value='1' />
+          <member alias="90% card" value='2' />
+          <member alias="95% card" value='3' />
+        </members>
+      </column>
+      <column alias="50% passed on" caption="Saving passed on" datatype='integer' name='[Parameter 4]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+        <calculation class='tableau' formula='2' />
+        <aliases>
+          <alias key='1' value="0% passed on" />
+          <alias key='2' value="50% passed on" />
+          <alias key='3' value="100% passed on" />
+        </aliases>
+        <members>
+          <member alias="0% passed on" value='1' />
+          <member alias="50% passed on" value='2' />
+          <member alias="100% passed on" value='3' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption="Cafe scenarios" inline='true' name='federated.0rbascenarios000000000001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="scenarios" name='textscan.0rbascen0000000000000001'>
+            <connection class='textscan' directory="data" filename="scenarios.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='textscan.0rbascen0000000000000001' name="scenarios.csv" table="[scenarios#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="scenario_id" ordinal='0' />
+            <column datatype='string' name="surcharge_label" ordinal='1' />
+            <column datatype='string' name="turnover_label" ordinal='2' />
+            <column datatype='string' name="card_label" ordinal='3' />
+            <column datatype='string' name="pass_label" ordinal='4' />
+            <column datatype='integer' name="surcharge_level" ordinal='5' />
+            <column datatype='integer' name="turnover_level" ordinal='6' />
+            <column datatype='integer' name="card_level" ordinal='7' />
+            <column datatype='integer' name="pass_level" ordinal='8' />
+            <column datatype='real' name="turnover" ordinal='9' />
+            <column datatype='real' name="card_share" ordinal='10' />
+            <column datatype='real' name="pass_through" ordinal='11' />
+            <column datatype='real' name="surcharge" ordinal='12' />
+            <column datatype='real' name="card_sales" ordinal='13' />
+            <column datatype='real' name="msf_before" ordinal='14' />
+            <column datatype='real' name="msf_after" ordinal='15' />
+            <column datatype='real' name="net_card_cost_before" ordinal='16' />
+            <column datatype='real' name="net_card_cost_after" ordinal='17' />
+            <column datatype='real' name="net_change_annual" ordinal='18' />
+            <column datatype='real' name="price_change_required" ordinal='19' />
+            <column datatype='real' name="change_per_card_order" ordinal='20' />
+            <column datatype='real' name="interchange_saving_passed" ordinal='21' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='textscan.0rbascen0000000000000001' name="scenarios.csv" table="[scenarios#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="scenario_id" ordinal='0' />
+            <column datatype='string' name="surcharge_label" ordinal='1' />
+            <column datatype='string' name="turnover_label" ordinal='2' />
+            <column datatype='string' name="card_label" ordinal='3' />
+            <column datatype='string' name="pass_label" ordinal='4' />
+            <column datatype='integer' name="surcharge_level" ordinal='5' />
+            <column datatype='integer' name="turnover_level" ordinal='6' />
+            <column datatype='integer' name="card_level" ordinal='7' />
+            <column datatype='integer' name="pass_level" ordinal='8' />
+            <column datatype='real' name="turnover" ordinal='9' />
+            <column datatype='real' name="card_share" ordinal='10' />
+            <column datatype='real' name="pass_through" ordinal='11' />
+            <column datatype='real' name="surcharge" ordinal='12' />
+            <column datatype='real' name="card_sales" ordinal='13' />
+            <column datatype='real' name="msf_before" ordinal='14' />
+            <column datatype='real' name="msf_after" ordinal='15' />
+            <column datatype='real' name="net_card_cost_before" ordinal='16' />
+            <column datatype='real' name="net_card_cost_after" ordinal='17' />
+            <column datatype='real' name="net_change_annual" ordinal='18' />
+            <column datatype='real' name="price_change_required" ordinal='19' />
+            <column datatype='real' name="change_per_card_order" ordinal='20' />
+            <column datatype='real' name="interchange_saving_passed" ordinal='21' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Selected cafe" datatype='boolean' name='[Calculation_1001]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula="[surcharge_level] = [Parameters].[Parameter 1] AND [turnover_level] = [Parameters].[Parameter 2] AND [card_level] = [Parameters].[Parameter 3] AND [pass_level] = [Parameters].[Parameter 4]" />
+      </column>
+      <column caption="In heatmap slice" datatype='boolean' name='[Calculation_1002]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula="[surcharge_level] = [Parameters].[Parameter 1] AND [card_level] = [Parameters].[Parameter 3]" />
+      </column>
+      <column caption="Scenario" datatype='string' name='[scenario_id]' role='dimension' type='nominal' />
+      <column caption="Surcharge before" datatype='string' name='[surcharge_label]' role='dimension' type='nominal' />
+      <column caption="Annual turnover" datatype='string' name='[turnover_label]' role='dimension' type='nominal' />
+      <column caption="Card share of sales" datatype='string' name='[card_label]' role='dimension' type='nominal' />
+      <column caption="Saving passed on" datatype='string' name='[pass_label]' role='dimension' type='nominal' />
+      <column caption="Surcharge level" datatype='integer' name='[surcharge_level]' role='dimension' type='ordinal' />
+      <column caption="Turnover level" datatype='integer' name='[turnover_level]' role='dimension' type='ordinal' />
+      <column caption="Card share level" datatype='integer' name='[card_level]' role='dimension' type='ordinal' />
+      <column caption="Pass-through level" datatype='integer' name='[pass_level]' role='dimension' type='ordinal' />
+      <column caption="Turnover" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[turnover]' role='measure' type='quantitative' />
+      <column caption="Card share" datatype='real' default-format="p0%" name='[card_share]' role='measure' type='quantitative' />
+      <column caption="Pass-through" datatype='real' default-format="p0%" name='[pass_through]' role='measure' type='quantitative' />
+      <column caption="Surcharge rate" datatype='real' default-format="p0.0%" name='[surcharge]' role='measure' type='quantitative' />
+      <column caption="Card sales" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[card_sales]' role='measure' type='quantitative' />
+      <column caption="Plan rate before" datatype='real' default-format="p0.000%" name='[msf_before]' role='measure' type='quantitative' />
+      <column caption="Plan rate after" datatype='real' default-format="p0.000%" name='[msf_after]' role='measure' type='quantitative' />
+      <column caption="Net card cost before" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[net_card_cost_before]' role='measure' type='quantitative' />
+      <column caption="Net card cost after" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[net_card_cost_after]' role='measure' type='quantitative' />
+      <column caption="Net annual change" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[net_change_annual]' role='measure' type='quantitative' />
+      <column caption="Price rise needed" datatype='real' default-format="p0.00%" name='[price_change_required]' role='measure' type='quantitative' />
+      <column caption="Change per card order" datatype='real' default-format='c"A$"#,##0.00;-"A$"#,##0.00' name='[change_per_card_order]' role='measure' type='quantitative' />
+      <column caption="Interchange saving passed on" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[interchange_saving_passed]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption="Cafe scenarios" datatype='table' name='[__tableau_internal_object_id__].[scenarios.csv_5C3A1E0B7D2F4A6B9E1C3D5F7A9B1C01]' role='measure' type='quantitative' />
+      <datasource-dependencies datasource='Parameters'>
+        <column alias="1.0% surcharge" caption="Surcharge before" datatype='integer' name='[Parameter 1]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+          <calculation class='tableau' formula='2' />
+          <aliases>
+            <alias key='1' value="No surcharge" />
+            <alias key='2' value="1.0% surcharge" />
+            <alias key='3' value="1.5% surcharge" />
+          </aliases>
+          <members>
+            <member alias="No surcharge" value='1' />
+            <member alias="1.0% surcharge" value='2' />
+            <member alias="1.5% surcharge" value='3' />
+          </members>
+        </column>
+        <column alias="Typical (A$500k)" caption="Annual turnover" datatype='integer' name='[Parameter 2]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+          <calculation class='tableau' formula='2' />
+          <aliases>
+            <alias key='1' value="Small (A$250k)" />
+            <alias key='2' value="Typical (A$500k)" />
+            <alias key='3' value="Busy (A$1m)" />
+          </aliases>
+          <members>
+            <member alias="Small (A$250k)" value='1' />
+            <member alias="Typical (A$500k)" value='2' />
+            <member alias="Busy (A$1m)" value='3' />
+          </members>
+        </column>
+        <column alias="90% card" caption="Card share of sales" datatype='integer' name='[Parameter 3]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+          <calculation class='tableau' formula='2' />
+          <aliases>
+            <alias key='1' value="80% card" />
+            <alias key='2' value="90% card" />
+            <alias key='3' value="95% card" />
+          </aliases>
+          <members>
+            <member alias="80% card" value='1' />
+            <member alias="90% card" value='2' />
+            <member alias="95% card" value='3' />
+          </members>
+        </column>
+        <column alias="50% passed on" caption="Saving passed on" datatype='integer' name='[Parameter 4]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+          <calculation class='tableau' formula='2' />
+          <aliases>
+            <alias key='1' value="0% passed on" />
+            <alias key='2' value="50% passed on" />
+            <alias key='3' value="100% passed on" />
+          </aliases>
+          <members>
+            <member alias="0% passed on" value='1' />
+            <member alias="50% passed on" value='2' />
+            <member alias="100% passed on" value='3' />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption="Cafe scenarios" id='scenarios.csv_5C3A1E0B7D2F4A6B9E1C3D5F7A9B1C01'>
+            <properties context=''>
+              <relation connection='textscan.0rbascen0000000000000001' name="scenarios.csv" table="[scenarios#csv]" type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name="scenario_id" ordinal='0' />
+                  <column datatype='string' name="surcharge_label" ordinal='1' />
+                  <column datatype='string' name="turnover_label" ordinal='2' />
+                  <column datatype='string' name="card_label" ordinal='3' />
+                  <column datatype='string' name="pass_label" ordinal='4' />
+                  <column datatype='integer' name="surcharge_level" ordinal='5' />
+                  <column datatype='integer' name="turnover_level" ordinal='6' />
+                  <column datatype='integer' name="card_level" ordinal='7' />
+                  <column datatype='integer' name="pass_level" ordinal='8' />
+                  <column datatype='real' name="turnover" ordinal='9' />
+                  <column datatype='real' name="card_share" ordinal='10' />
+                  <column datatype='real' name="pass_through" ordinal='11' />
+                  <column datatype='real' name="surcharge" ordinal='12' />
+                  <column datatype='real' name="card_sales" ordinal='13' />
+                  <column datatype='real' name="msf_before" ordinal='14' />
+                  <column datatype='real' name="msf_after" ordinal='15' />
+                  <column datatype='real' name="net_card_cost_before" ordinal='16' />
+                  <column datatype='real' name="net_card_cost_after" ordinal='17' />
+                  <column datatype='real' name="net_change_annual" ordinal='18' />
+                  <column datatype='real' name="price_change_required" ordinal='19' />
+                  <column datatype='real' name="change_per_card_order" ordinal='20' />
+                  <column datatype='real' name="interchange_saving_passed" ordinal='21' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+    <datasource caption="Sensitivity (base cafe)" inline='true' name='federated.0rbatornado00000000000001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="tornado_long" name='textscan.0rbator0000000000000001'>
+            <connection class='textscan' directory="data" filename="tornado_long.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='textscan.0rbator0000000000000001' name="tornado_long.csv" table="[tornado_long#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name="swing_rank" ordinal='0' />
+            <column datatype='string' name="input" ordinal='1' />
+            <column datatype='string' name="case" ordinal='2' />
+            <column datatype='real' name="change_vs_base" ordinal='3' />
+            <column datatype='real' name="swing" ordinal='4' />
+            <column datatype='real' name="base_net_change" ordinal='5' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='textscan.0rbator0000000000000001' name="tornado_long.csv" table="[tornado_long#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name="swing_rank" ordinal='0' />
+            <column datatype='string' name="input" ordinal='1' />
+            <column datatype='string' name="case" ordinal='2' />
+            <column datatype='real' name="change_vs_base" ordinal='3' />
+            <column datatype='real' name="swing" ordinal='4' />
+            <column datatype='real' name="base_net_change" ordinal='5' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Has effect" datatype='boolean' name='[Calculation_2001]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula="[swing] &gt; 0" />
+      </column>
+      <column caption="Swing rank" datatype='integer' name='[swing_rank]' role='dimension' type='ordinal' />
+      <column caption="Input" datatype='string' name='[input]' role='dimension' type='nominal' />
+      <column caption="Case" datatype='string' name='[case]' role='dimension' type='nominal' />
+      <column caption="Change vs base cafe" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[change_vs_base]' role='measure' type='quantitative' />
+      <column caption="Swing" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[swing]' role='measure' type='quantitative' />
+      <column caption="Base net change" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[base_net_change]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption="Sensitivity (base cafe)" datatype='table' name='[__tableau_internal_object_id__].[tornado_long.csv_5C3A1E0B7D2F4A6B9E1C3D5F7A9B1C02]' role='measure' type='quantitative' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:case:nk]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>"Low case"</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>"High case"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption="Sensitivity (base cafe)" id='tornado_long.csv_5C3A1E0B7D2F4A6B9E1C3D5F7A9B1C02'>
+            <properties context=''>
+              <relation connection='textscan.0rbator0000000000000001' name="tornado_long.csv" table="[tornado_long#csv]" type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name="swing_rank" ordinal='0' />
+                  <column datatype='string' name="input" ordinal='1' />
+                  <column datatype='string' name="case" ordinal='2' />
+                  <column datatype='real' name="change_vs_base" ordinal='3' />
+                  <column datatype='real' name="swing" ordinal='4' />
+                  <column datatype='real' name="base_net_change" ordinal='5' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+    <datasource caption="Acquirer fees (RBA C10)" inline='true' name='federated.0rbaacquirers000000000001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="acquirers" name='textscan.0rbaacq0000000000000001'>
+            <connection class='textscan' directory="data" filename="acquirers.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='textscan.0rbaacq0000000000000001' name="acquirers.csv" table="[acquirers#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="acquirer" ordinal='0' />
+            <column datatype='string' name="legal_name" ordinal='1' />
+            <column datatype='real' name="small_merchant_fee" ordinal='2' />
+            <column datatype='real' name="median_of_12" ordinal='3' />
+            <column datatype='real' name="plan_rate" ordinal='4' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='textscan.0rbaacq0000000000000001' name="acquirers.csv" table="[acquirers#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="acquirer" ordinal='0' />
+            <column datatype='string' name="legal_name" ordinal='1' />
+            <column datatype='real' name="small_merchant_fee" ordinal='2' />
+            <column datatype='real' name="median_of_12" ordinal='3' />
+            <column datatype='real' name="plan_rate" ordinal='4' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Acquirer" datatype='string' name='[acquirer]' role='dimension' type='nominal' />
+      <column caption="Legal name" datatype='string' name='[legal_name]' role='dimension' type='nominal' />
+      <column caption="Small-merchant fee" datatype='real' default-format="p0.00%" name='[small_merchant_fee]' role='measure' type='quantitative' />
+      <column caption="Median of 12 acquirers" datatype='real' default-format="p0.000%" name='[median_of_12]' role='measure' type='quantitative' />
+      <column caption="Model plan rate" datatype='real' default-format="p0.0%" name='[plan_rate]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption="Acquirer fees (RBA C10)" datatype='table' name='[__tableau_internal_object_id__].[acquirers.csv_5C3A1E0B7D2F4A6B9E1C3D5F7A9B1C03]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption="Acquirer fees (RBA C10)" id='acquirers.csv_5C3A1E0B7D2F4A6B9E1C3D5F7A9B1C03'>
+            <properties context=''>
+              <relation connection='textscan.0rbaacq0000000000000001' name="acquirers.csv" table="[acquirers#csv]" type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name="acquirer" ordinal='0' />
+                  <column datatype='string' name="legal_name" ordinal='1' />
+                  <column datatype='real' name="small_merchant_fee" ordinal='2' />
+                  <column datatype='real' name="median_of_12" ordinal='3' />
+                  <column datatype='real' name="plan_rate" ordinal='4' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+    <datasource caption="Card mix (RBA C1.1, C2.1)" inline='true' name='federated.0rbacardmix00000000000001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="cardmix_long" name='textscan.0rbamix0000000000000001'>
+            <connection class='textscan' directory="data" filename="cardmix_long.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='textscan.0rbamix0000000000000001' name="cardmix_long.csv" table="[cardmix_long#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='date' name="month" ordinal='0' />
+            <column datatype='string' name="series" ordinal='1' />
+            <column datatype='real' name="debit_share" ordinal='2' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='textscan.0rbamix0000000000000001' name="cardmix_long.csv" table="[cardmix_long#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='date' name="month" ordinal='0' />
+            <column datatype='string' name="series" ordinal='1' />
+            <column datatype='real' name="debit_share" ordinal='2' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Month" datatype='date' name='[month]' role='dimension' type='ordinal' />
+      <column caption="Series" datatype='string' name='[series]' role='dimension' type='nominal' />
+      <column caption="Debit share" datatype='real' default-format="p0%" name='[debit_share]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption="Card mix (RBA C1.1, C2.1)" datatype='table' name='[__tableau_internal_object_id__].[cardmix_long.csv_5C3A1E0B7D2F4A6B9E1C3D5F7A9B1C04]' role='measure' type='quantitative' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:series:nk]' type='palette'>
+            <map to='#a0cbe8'>
+              <bucket>"Monthly"</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>"12-month avg"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption="Card mix (RBA C1.1, C2.1)" id='cardmix_long.csv_5C3A1E0B7D2F4A6B9E1C3D5F7A9B1C04'>
+            <properties context=''>
+              <relation connection='textscan.0rbamix0000000000000001' name="cardmix_long.csv" table="[cardmix_long#csv]" type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='date' name="month" ordinal='0' />
+                  <column datatype='string' name="series" ordinal='1' />
+                  <column datatype='real' name="debit_share" ordinal='2' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="KPI net annual change">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#555555' fontsize='11'>Net annual change</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Cafe scenarios" name='federated.0rbascenarios000000000001' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias="1.0% surcharge" caption="Surcharge before" datatype='integer' name='[Parameter 1]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="No surcharge" />
+                <alias key='2' value="1.0% surcharge" />
+                <alias key='3' value="1.5% surcharge" />
+              </aliases>
+              <members>
+                <member alias="No surcharge" value='1' />
+                <member alias="1.0% surcharge" value='2' />
+                <member alias="1.5% surcharge" value='3' />
+              </members>
+            </column>
+            <column alias="Typical (A$500k)" caption="Annual turnover" datatype='integer' name='[Parameter 2]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="Small (A$250k)" />
+                <alias key='2' value="Typical (A$500k)" />
+                <alias key='3' value="Busy (A$1m)" />
+              </aliases>
+              <members>
+                <member alias="Small (A$250k)" value='1' />
+                <member alias="Typical (A$500k)" value='2' />
+                <member alias="Busy (A$1m)" value='3' />
+              </members>
+            </column>
+            <column alias="90% card" caption="Card share of sales" datatype='integer' name='[Parameter 3]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="80% card" />
+                <alias key='2' value="90% card" />
+                <alias key='3' value="95% card" />
+              </aliases>
+              <members>
+                <member alias="80% card" value='1' />
+                <member alias="90% card" value='2' />
+                <member alias="95% card" value='3' />
+              </members>
+            </column>
+            <column alias="50% passed on" caption="Saving passed on" datatype='integer' name='[Parameter 4]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="0% passed on" />
+                <alias key='2' value="50% passed on" />
+                <alias key='3' value="100% passed on" />
+              </aliases>
+              <members>
+                <member alias="0% passed on" value='1' />
+                <member alias="50% passed on" value='2' />
+                <member alias="100% passed on" value='3' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0rbascenarios000000000001'>
+            <column caption="Selected cafe" datatype='boolean' name='[Calculation_1001]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula="[surcharge_level] = [Parameters].[Parameter 1] AND [turnover_level] = [Parameters].[Parameter 2] AND [card_level] = [Parameters].[Parameter 3] AND [pass_level] = [Parameters].[Parameter 4]" />
+            </column>
+            <column caption="Net annual change" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[net_change_annual]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_1001]' derivation='None' name='[none:Calculation_1001:nk]' pivot='key' type='nominal' />
+            <column-instance column='[net_change_annual]' derivation='Sum' name='[sum:net_change_annual:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0rbascenarios000000000001].[none:Calculation_1001:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1001:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0rbascenarios000000000001].[none:Calculation_1001:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-align' value='left' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0rbascenarios000000000001].[sum:net_change_annual:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontsize='26'>&lt;[federated.0rbascenarios000000000001].[sum:net_change_annual:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{0534F925-944B-56A5-ACF1-CEDD883A4F05}' />
+    </worksheet>
+    <worksheet name="KPI price rise needed">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#555555' fontsize='11'>Price rise needed to keep profit</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Cafe scenarios" name='federated.0rbascenarios000000000001' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias="1.0% surcharge" caption="Surcharge before" datatype='integer' name='[Parameter 1]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="No surcharge" />
+                <alias key='2' value="1.0% surcharge" />
+                <alias key='3' value="1.5% surcharge" />
+              </aliases>
+              <members>
+                <member alias="No surcharge" value='1' />
+                <member alias="1.0% surcharge" value='2' />
+                <member alias="1.5% surcharge" value='3' />
+              </members>
+            </column>
+            <column alias="Typical (A$500k)" caption="Annual turnover" datatype='integer' name='[Parameter 2]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="Small (A$250k)" />
+                <alias key='2' value="Typical (A$500k)" />
+                <alias key='3' value="Busy (A$1m)" />
+              </aliases>
+              <members>
+                <member alias="Small (A$250k)" value='1' />
+                <member alias="Typical (A$500k)" value='2' />
+                <member alias="Busy (A$1m)" value='3' />
+              </members>
+            </column>
+            <column alias="90% card" caption="Card share of sales" datatype='integer' name='[Parameter 3]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="80% card" />
+                <alias key='2' value="90% card" />
+                <alias key='3' value="95% card" />
+              </aliases>
+              <members>
+                <member alias="80% card" value='1' />
+                <member alias="90% card" value='2' />
+                <member alias="95% card" value='3' />
+              </members>
+            </column>
+            <column alias="50% passed on" caption="Saving passed on" datatype='integer' name='[Parameter 4]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="0% passed on" />
+                <alias key='2' value="50% passed on" />
+                <alias key='3' value="100% passed on" />
+              </aliases>
+              <members>
+                <member alias="0% passed on" value='1' />
+                <member alias="50% passed on" value='2' />
+                <member alias="100% passed on" value='3' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0rbascenarios000000000001'>
+            <column caption="Selected cafe" datatype='boolean' name='[Calculation_1001]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula="[surcharge_level] = [Parameters].[Parameter 1] AND [turnover_level] = [Parameters].[Parameter 2] AND [card_level] = [Parameters].[Parameter 3] AND [pass_level] = [Parameters].[Parameter 4]" />
+            </column>
+            <column caption="Price rise needed" datatype='real' default-format="p0.00%" name='[price_change_required]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_1001]' derivation='None' name='[none:Calculation_1001:nk]' pivot='key' type='nominal' />
+            <column-instance column='[price_change_required]' derivation='Sum' name='[sum:price_change_required:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0rbascenarios000000000001].[none:Calculation_1001:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1001:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0rbascenarios000000000001].[none:Calculation_1001:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-align' value='left' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0rbascenarios000000000001].[sum:price_change_required:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontsize='26'>&lt;[federated.0rbascenarios000000000001].[sum:price_change_required:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{49FD1486-6E0B-5C79-8206-E123183DF66E}' />
+    </worksheet>
+    <worksheet name="KPI change per card order">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#555555' fontsize='11'>Change per card order (A$20 ticket)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Cafe scenarios" name='federated.0rbascenarios000000000001' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias="1.0% surcharge" caption="Surcharge before" datatype='integer' name='[Parameter 1]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="No surcharge" />
+                <alias key='2' value="1.0% surcharge" />
+                <alias key='3' value="1.5% surcharge" />
+              </aliases>
+              <members>
+                <member alias="No surcharge" value='1' />
+                <member alias="1.0% surcharge" value='2' />
+                <member alias="1.5% surcharge" value='3' />
+              </members>
+            </column>
+            <column alias="Typical (A$500k)" caption="Annual turnover" datatype='integer' name='[Parameter 2]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="Small (A$250k)" />
+                <alias key='2' value="Typical (A$500k)" />
+                <alias key='3' value="Busy (A$1m)" />
+              </aliases>
+              <members>
+                <member alias="Small (A$250k)" value='1' />
+                <member alias="Typical (A$500k)" value='2' />
+                <member alias="Busy (A$1m)" value='3' />
+              </members>
+            </column>
+            <column alias="90% card" caption="Card share of sales" datatype='integer' name='[Parameter 3]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="80% card" />
+                <alias key='2' value="90% card" />
+                <alias key='3' value="95% card" />
+              </aliases>
+              <members>
+                <member alias="80% card" value='1' />
+                <member alias="90% card" value='2' />
+                <member alias="95% card" value='3' />
+              </members>
+            </column>
+            <column alias="50% passed on" caption="Saving passed on" datatype='integer' name='[Parameter 4]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="0% passed on" />
+                <alias key='2' value="50% passed on" />
+                <alias key='3' value="100% passed on" />
+              </aliases>
+              <members>
+                <member alias="0% passed on" value='1' />
+                <member alias="50% passed on" value='2' />
+                <member alias="100% passed on" value='3' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0rbascenarios000000000001'>
+            <column caption="Selected cafe" datatype='boolean' name='[Calculation_1001]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula="[surcharge_level] = [Parameters].[Parameter 1] AND [turnover_level] = [Parameters].[Parameter 2] AND [card_level] = [Parameters].[Parameter 3] AND [pass_level] = [Parameters].[Parameter 4]" />
+            </column>
+            <column caption="Change per card order" datatype='real' default-format='c"A$"#,##0.00;-"A$"#,##0.00' name='[change_per_card_order]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_1001]' derivation='None' name='[none:Calculation_1001:nk]' pivot='key' type='nominal' />
+            <column-instance column='[change_per_card_order]' derivation='Sum' name='[sum:change_per_card_order:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0rbascenarios000000000001].[none:Calculation_1001:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1001:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0rbascenarios000000000001].[none:Calculation_1001:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-align' value='left' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0rbascenarios000000000001].[sum:change_per_card_order:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontsize='26'>&lt;[federated.0rbascenarios000000000001].[sum:change_per_card_order:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{B5D4AD2B-FE17-52BC-828E-A34021F1B6EE}' />
+    </worksheet>
+    <worksheet name="KPI saving passed on">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#555555' fontsize='11'>Interchange saving passed on</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Cafe scenarios" name='federated.0rbascenarios000000000001' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias="1.0% surcharge" caption="Surcharge before" datatype='integer' name='[Parameter 1]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="No surcharge" />
+                <alias key='2' value="1.0% surcharge" />
+                <alias key='3' value="1.5% surcharge" />
+              </aliases>
+              <members>
+                <member alias="No surcharge" value='1' />
+                <member alias="1.0% surcharge" value='2' />
+                <member alias="1.5% surcharge" value='3' />
+              </members>
+            </column>
+            <column alias="Typical (A$500k)" caption="Annual turnover" datatype='integer' name='[Parameter 2]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="Small (A$250k)" />
+                <alias key='2' value="Typical (A$500k)" />
+                <alias key='3' value="Busy (A$1m)" />
+              </aliases>
+              <members>
+                <member alias="Small (A$250k)" value='1' />
+                <member alias="Typical (A$500k)" value='2' />
+                <member alias="Busy (A$1m)" value='3' />
+              </members>
+            </column>
+            <column alias="90% card" caption="Card share of sales" datatype='integer' name='[Parameter 3]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="80% card" />
+                <alias key='2' value="90% card" />
+                <alias key='3' value="95% card" />
+              </aliases>
+              <members>
+                <member alias="80% card" value='1' />
+                <member alias="90% card" value='2' />
+                <member alias="95% card" value='3' />
+              </members>
+            </column>
+            <column alias="50% passed on" caption="Saving passed on" datatype='integer' name='[Parameter 4]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="0% passed on" />
+                <alias key='2' value="50% passed on" />
+                <alias key='3' value="100% passed on" />
+              </aliases>
+              <members>
+                <member alias="0% passed on" value='1' />
+                <member alias="50% passed on" value='2' />
+                <member alias="100% passed on" value='3' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0rbascenarios000000000001'>
+            <column caption="Selected cafe" datatype='boolean' name='[Calculation_1001]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula="[surcharge_level] = [Parameters].[Parameter 1] AND [turnover_level] = [Parameters].[Parameter 2] AND [card_level] = [Parameters].[Parameter 3] AND [pass_level] = [Parameters].[Parameter 4]" />
+            </column>
+            <column caption="Interchange saving passed on" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[interchange_saving_passed]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_1001]' derivation='None' name='[none:Calculation_1001:nk]' pivot='key' type='nominal' />
+            <column-instance column='[interchange_saving_passed]' derivation='Sum' name='[sum:interchange_saving_passed:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0rbascenarios000000000001].[none:Calculation_1001:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1001:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0rbascenarios000000000001].[none:Calculation_1001:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-align' value='left' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0rbascenarios000000000001].[sum:interchange_saving_passed:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontsize='26'>&lt;[federated.0rbascenarios000000000001].[sum:interchange_saving_passed:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{7E8C8759-6B63-516C-AABA-450CDB3A8A67}' />
+    </worksheet>
+    <worksheet name="Scenario heatmap">
+      <layout-options export-orientation='landscape' export-scale-mode-auto='false'>
+        <title>
+          <formatted-text>
+            <run fontcolor='#333333' fontsize='12'>Net annual change by turnover and pass-through (selected surcharge and card share)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Cafe scenarios" name='federated.0rbascenarios000000000001' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias="1.0% surcharge" caption="Surcharge before" datatype='integer' name='[Parameter 1]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="No surcharge" />
+                <alias key='2' value="1.0% surcharge" />
+                <alias key='3' value="1.5% surcharge" />
+              </aliases>
+              <members>
+                <member alias="No surcharge" value='1' />
+                <member alias="1.0% surcharge" value='2' />
+                <member alias="1.5% surcharge" value='3' />
+              </members>
+            </column>
+            <column alias="Typical (A$500k)" caption="Annual turnover" datatype='integer' name='[Parameter 2]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="Small (A$250k)" />
+                <alias key='2' value="Typical (A$500k)" />
+                <alias key='3' value="Busy (A$1m)" />
+              </aliases>
+              <members>
+                <member alias="Small (A$250k)" value='1' />
+                <member alias="Typical (A$500k)" value='2' />
+                <member alias="Busy (A$1m)" value='3' />
+              </members>
+            </column>
+            <column alias="90% card" caption="Card share of sales" datatype='integer' name='[Parameter 3]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="80% card" />
+                <alias key='2' value="90% card" />
+                <alias key='3' value="95% card" />
+              </aliases>
+              <members>
+                <member alias="80% card" value='1' />
+                <member alias="90% card" value='2' />
+                <member alias="95% card" value='3' />
+              </members>
+            </column>
+            <column alias="50% passed on" caption="Saving passed on" datatype='integer' name='[Parameter 4]' param-domain-type='list' role='measure' type='quantitative' value='2'>
+              <calculation class='tableau' formula='2' />
+              <aliases>
+                <alias key='1' value="0% passed on" />
+                <alias key='2' value="50% passed on" />
+                <alias key='3' value="100% passed on" />
+              </aliases>
+              <members>
+                <member alias="0% passed on" value='1' />
+                <member alias="50% passed on" value='2' />
+                <member alias="100% passed on" value='3' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0rbascenarios000000000001'>
+            <column caption="In heatmap slice" datatype='boolean' name='[Calculation_1002]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula="[surcharge_level] = [Parameters].[Parameter 1] AND [card_level] = [Parameters].[Parameter 3]" />
+            </column>
+            <column caption="Net annual change" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[net_change_annual]' role='measure' type='quantitative' />
+            <column caption="Saving passed on" datatype='string' name='[pass_label]' role='dimension' type='nominal' />
+            <column caption="Pass-through level" datatype='integer' name='[pass_level]' role='dimension' type='ordinal' />
+            <column caption="Annual turnover" datatype='string' name='[turnover_label]' role='dimension' type='nominal' />
+            <column caption="Turnover level" datatype='integer' name='[turnover_level]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_1002]' derivation='None' name='[none:Calculation_1002:nk]' pivot='key' type='nominal' />
+            <column-instance column='[turnover_label]' derivation='None' name='[none:turnover_label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[pass_label]' derivation='None' name='[none:pass_label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[net_change_annual]' derivation='Sum' name='[sum:net_change_annual:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[turnover_level]' derivation='Min' name='[min:turnover_level:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[pass_level]' derivation='Min' name='[min:pass_level:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0rbascenarios000000000001].[none:Calculation_1002:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1002:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.0rbascenarios000000000001].[none:turnover_label:nk]' direction='ASC' using='[federated.0rbascenarios000000000001].[min:turnover_level:qk]' />
+          <computed-sort column='[federated.0rbascenarios000000000001].[none:pass_label:nk]' direction='ASC' using='[federated.0rbascenarios000000000001].[min:pass_level:qk]' />
+          <slices>
+            <column>[federated.0rbascenarios000000000001].[none:Calculation_1002:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+            <encoding attr='color' center='0.0' field='[federated.0rbascenarios000000000001].[sum:net_change_annual:qk]' max='9000.0' min='-9000.0' type='custom-interpolated'>
+              <color-palette custom='true' name='' type='ordered-diverging'>
+                <color>#2a5783</color>
+                <color>#f5f5f5</color>
+                <color>#c15a0e</color>
+              </color-palette>
+            </encoding>
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0rbascenarios000000000001].[none:turnover_label:nk]' value='150' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[federated.0rbascenarios000000000001].[sum:net_change_annual:qk]' />
+              <text column='[federated.0rbascenarios000000000001].[sum:net_change_annual:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='has-stroke' value='true' />
+                <format attr='stroke-color' value='#ffffff' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0rbascenarios000000000001].[none:turnover_label:nk]</rows>
+        <cols>[federated.0rbascenarios000000000001].[none:pass_label:nk]</cols>
+      </table>
+      <simple-id uuid='{023BD120-3891-56A2-8AA8-FCE54AAA0C7D}' />
+    </worksheet>
+    <worksheet name="Sensitivity tornado">
+      <layout-options export-orientation='landscape' export-scale-mode-auto='false'>
+        <title>
+          <formatted-text>
+            <run fontcolor='#333333' fontsize='12'>Sensitivity on the base café: change in A$ a year when one input moves to its low or high case</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Sensitivity (base cafe)" name='federated.0rbatornado00000000000001' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0rbatornado00000000000001'>
+            <column caption="Has effect" datatype='boolean' name='[Calculation_2001]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula="[swing] &gt; 0" />
+            </column>
+            <column caption="Case" datatype='string' name='[case]' role='dimension' type='nominal' />
+            <column caption="Change vs base cafe" datatype='real' default-format='c"A$"#,##0;-"A$"#,##0' name='[change_vs_base]' role='measure' type='quantitative' />
+            <column caption="Input" datatype='string' name='[input]' role='dimension' type='nominal' />
+            <column caption="Swing rank" datatype='integer' name='[swing_rank]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_2001]' derivation='None' name='[none:Calculation_2001:nk]' pivot='key' type='nominal' />
+            <column-instance column='[input]' derivation='None' name='[none:input:nk]' pivot='key' type='nominal' />
+            <column-instance column='[case]' derivation='None' name='[none:case:nk]' pivot='key' type='nominal' />
+            <column-instance column='[change_vs_base]' derivation='Sum' name='[sum:change_vs_base:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[swing_rank]' derivation='Min' name='[min:swing_rank:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0rbatornado00000000000001].[none:Calculation_2001:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2001:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.0rbatornado00000000000001].[none:input:nk]' direction='ASC' using='[federated.0rbatornado00000000000001].[min:swing_rank:qk]' />
+          <slices>
+            <column>[federated.0rbatornado00000000000001].[none:Calculation_2001:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.0rbatornado00000000000001].[none:case:nk]' type='palette'>
+              <map to='#4e79a7'>
+                <bucket>"Low case"</bucket>
+              </map>
+              <map to='#f28e2b'>
+                <bucket>"High case"</bucket>
+              </map>
+            </encoding>
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0rbatornado00000000000001].[none:input:nk]' value='270' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0rbatornado00000000000001].[none:case:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='0.6' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0rbatornado00000000000001].[none:input:nk]</rows>
+        <cols>[federated.0rbatornado00000000000001].[sum:change_vs_base:qk]</cols>
+      </table>
+      <simple-id uuid='{D7F817A4-A1D9-50B2-9C4B-8F6B81972CA1}' />
+    </worksheet>
+    <worksheet name="Acquirer fees">
+      <layout-options export-orientation='landscape' export-scale-mode-auto='false'>
+        <title>
+          <formatted-text>
+            <run fontcolor='#333333' fontsize='12'>Average cost of card acceptance for small merchants, by acquirer (Sep-2026 quarter)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Acquirer fees (RBA C10)" name='federated.0rbaacquirers000000000001' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0rbaacquirers000000000001'>
+            <column caption="Acquirer" datatype='string' name='[acquirer]' role='dimension' type='nominal' />
+            <column caption="Median of 12 acquirers" datatype='real' default-format="p0.000%" name='[median_of_12]' role='measure' type='quantitative' />
+            <column caption="Model plan rate" datatype='real' default-format="p0.0%" name='[plan_rate]' role='measure' type='quantitative' />
+            <column caption="Small-merchant fee" datatype='real' default-format="p0.00%" name='[small_merchant_fee]' role='measure' type='quantitative' />
+            <column-instance column='[acquirer]' derivation='None' name='[none:acquirer:nk]' pivot='key' type='nominal' />
+            <column-instance column='[small_merchant_fee]' derivation='Sum' name='[sum:small_merchant_fee:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[median_of_12]' derivation='Avg' name='[avg:median_of_12:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[plan_rate]' derivation='Avg' name='[avg:plan_rate:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <computed-sort column='[federated.0rbaacquirers000000000001].[none:acquirer:nk]' direction='DESC' using='[federated.0rbaacquirers000000000001].[sum:small_merchant_fee:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0rbaacquirers000000000001].[none:acquirer:nk]' value='150' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <lod column='[federated.0rbaacquirers000000000001].[avg:median_of_12:qk]' />
+              <lod column='[federated.0rbaacquirers000000000001].[avg:plan_rate:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.0rbaacquirers000000000001].[sum:small_merchant_fee:qk]' enable-instant-analytics='false' formula='average' id='refline0' label="Median &lt;Value&gt;" label-type='custom' scope='per-table' value-column='[federated.0rbaacquirers000000000001].[avg:median_of_12:qk]' z-order='1' />
+            <reference-line axis-column='[federated.0rbaacquirers000000000001].[sum:small_merchant_fee:qk]' enable-instant-analytics='false' formula='average' id='refline1' label="Plan &lt;Value&gt;" label-type='custom' scope='per-table' value-column='[federated.0rbaacquirers000000000001].[avg:plan_rate:qk]' z-order='2' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='size' value='0.6' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0rbaacquirers000000000001].[none:acquirer:nk]</rows>
+        <cols>[federated.0rbaacquirers000000000001].[sum:small_merchant_fee:qk]</cols>
+      </table>
+      <simple-id uuid='{4AB603C9-0E7A-50FC-9216-2AC14E89C724}' />
+    </worksheet>
+    <worksheet name="Debit share trend">
+      <layout-options export-orientation='landscape' export-scale-mode-auto='false'>
+        <title>
+          <formatted-text>
+            <run fontcolor='#333333' fontsize='12'>Debit share of card purchase value, Australian-issued cards (monthly and 12-month average)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Card mix (RBA C1.1, C2.1)" name='federated.0rbacardmix00000000000001' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0rbacardmix00000000000001'>
+            <column caption="Debit share" datatype='real' default-format="p0%" name='[debit_share]' role='measure' type='quantitative' />
+            <column caption="Month" datatype='date' name='[month]' role='dimension' type='ordinal' />
+            <column caption="Series" datatype='string' name='[series]' role='dimension' type='nominal' />
+            <column-instance column='[month]' derivation='None' name='[none:month:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[series]' derivation='None' name='[none:series:nk]' pivot='key' type='nominal' />
+            <column-instance column='[debit_share]' derivation='Sum' name='[sum:debit_share:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.0rbacardmix00000000000001].[none:series:nk]' type='palette'>
+              <map to='#a0cbe8'>
+                <bucket>"Monthly"</bucket>
+              </map>
+              <map to='#4e79a7'>
+                <bucket>"12-month avg"</bucket>
+              </map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.0rbacardmix00000000000001].[none:series:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0rbacardmix00000000000001].[sum:debit_share:qk]</rows>
+        <cols>[federated.0rbacardmix00000000000001].[none:month:qk]</cols>
+      </table>
+      <simple-id uuid='{73F8B7B9-4701-5D8E-8674-7C225C2E3365}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Cafe impact">
+      <layout-options export-orientation='landscape' export-scale-mode-auto='false' />
+      <style />
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='28' param='vert' type-v2='layout-flow' w='100000' x='0' y='0'>
+            <zone fixed-size='70' is-fixed='true' h='7778' id='11' type-v2='text' w='100000' x='0' y='0'>
+              <formatted-text>
+                <run bold='true' fontcolor='#333333' fontsize='20'>What the RBA surcharge ban costs a Sydney café
+</run>
+                <run bold='false' fontcolor='#555555' fontsize='11'>Card surcharges ended on 1 October 2026 and interchange caps fell. Choose a café profile below. Public RBA data and labelled assumptions only, not KPay data. Analysis: Owen Tsai.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-style' value='none' />
+                <format attr='margin' value='6' />
+              </zone-style>
+            </zone>
+            <zone fixed-size='70' is-fixed='true' h='7778' id='16' param='horz' type-v2='layout-flow' w='100000' x='0' y='7778'>
+              <zone h='7778' id='12' mode='compact' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='25000' x='0' y='7778'>
+                <zone-style>
+                  <format attr='border-style' value='none' />
+                  <format attr='margin' value='6' />
+                </zone-style>
+              </zone>
+              <zone h='7778' id='13' mode='compact' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='25000' x='25000' y='7778'>
+                <zone-style>
+                  <format attr='border-style' value='none' />
+                  <format attr='margin' value='6' />
+                </zone-style>
+              </zone>
+              <zone h='7778' id='14' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='25000' x='50000' y='7778'>
+                <zone-style>
+                  <format attr='border-style' value='none' />
+                  <format attr='margin' value='6' />
+                </zone-style>
+              </zone>
+              <zone h='7778' id='15' mode='compact' param='[Parameters].[Parameter 4]' type-v2='paramctrl' w='25000' x='75000' y='7778'>
+                <zone-style>
+                  <format attr='border-style' value='none' />
+                  <format attr='margin' value='6' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='120' is-fixed='true' h='13333' id='21' param='horz' type-v2='layout-flow' w='100000' x='0' y='15556'>
+              <zone fixed-size='400' is-fixed='true' h='13333' id='17' name="KPI net annual change" w='25000' x='0' y='15556'>
+                <zone-style>
+                  <format attr='border-style' value='solid' />
+                  <format attr='border-color' value='#e6e6e6' />
+                  <format attr='border-width' value='1' />
+                  <format attr='margin' value='6' />
+                  <format attr='padding' value='6' />
+                </zone-style>
+              </zone>
+              <zone fixed-size='400' is-fixed='true' h='13333' id='18' name="KPI price rise needed" w='25000' x='25000' y='15556'>
+                <zone-style>
+                  <format attr='border-style' value='solid' />
+                  <format attr='border-color' value='#e6e6e6' />
+                  <format attr='border-width' value='1' />
+                  <format attr='margin' value='6' />
+                  <format attr='padding' value='6' />
+                </zone-style>
+              </zone>
+              <zone fixed-size='400' is-fixed='true' h='13333' id='19' name="KPI change per card order" w='25000' x='50000' y='15556'>
+                <zone-style>
+                  <format attr='border-style' value='solid' />
+                  <format attr='border-color' value='#e6e6e6' />
+                  <format attr='border-width' value='1' />
+                  <format attr='margin' value='6' />
+                  <format attr='padding' value='6' />
+                </zone-style>
+              </zone>
+              <zone h='13333' id='20' name="KPI saving passed on" w='25000' x='75000' y='15556'>
+                <zone-style>
+                  <format attr='border-style' value='solid' />
+                  <format attr='border-color' value='#e6e6e6' />
+                  <format attr='border-width' value='1' />
+                  <format attr='margin' value='6' />
+                  <format attr='padding' value='6' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone h='60556' id='22' param='horz' type-v2='layout-flow' w='100000' x='0' y='28889'>
+              <zone fixed-size='720' is-fixed='true' h='60556' id='23' name="Scenario heatmap" w='45000' x='0' y='28889'>
+                <zone-style>
+                  <format attr='border-style' value='solid' />
+                  <format attr='border-color' value='#e6e6e6' />
+                  <format attr='border-width' value='1' />
+                  <format attr='margin' value='6' />
+                  <format attr='padding' value='6' />
+                </zone-style>
+              </zone>
+              <zone h='60556' id='24' param='vert' type-v2='layout-flow' w='55000' x='45000' y='28889'>
+                <zone h='56778' id='25' name="Sensitivity tornado" w='55000' x='45000' y='28889'>
+                  <zone-style>
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-color' value='#e6e6e6' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='6' />
+                    <format attr='padding' value='6' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='34' friendly-name='Color Legend' h='3778' id='26' is-fixed='true' leg-item-layout='horz' name="Sensitivity tornado" pane-specification-id='0' param='[federated.0rbatornado00000000000001].[none:case:nk]' show-title='false' type-v2='color' w='55000' x='45000' y='85667'>
+                  <zone-style>
+                    <format attr='border-style' value='none' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+            <zone fixed-size='95' is-fixed='true' h='10556' id='27' type-v2='text' w='100000' x='0' y='89444'>
+              <formatted-text>
+                <run bold='true' fontcolor='#555555' fontsize='9'>How to read this page. </run>
+                <run bold='false' fontcolor='#555555' fontsize='9'>Net annual change = card cost after the reform minus the net card cost before (fees paid less surcharge collected); a positive number means the café pays more. Price rise needed keeps profit unchanged. Change per card order assumes an A$20 average ticket (labelled assumption). Interchange saving passed on: the wholesale saving on this card mix is 0.098 percentage points of card sales, times the share the payments provider passes on. Inputs with no effect on the result (plan rate before the reform, average ticket) are left out of the sensitivity chart.
+</run>
+                <run bold='false' fontcolor='#555555' fontsize='9'>Sources: RBA Review of Merchant Card Payment Costs and Surcharging, Conclusions Paper (March 2026); RBA statistical tables C10 and C12. Public data only, not KPay data.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-style' value='none' />
+                <format attr='margin' value='6' />
+              </zone-style>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{71C0F2CA-B5E9-536D-9EF5-DFB4ACA30555}' />
+    </dashboard>
+    <dashboard name="Market context">
+      <layout-options export-orientation='landscape' export-scale-mode-auto='false' />
+      <style />
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='108' param='vert' type-v2='layout-flow' w='100000' x='0' y='0'>
+            <zone fixed-size='90' is-fixed='true' h='10000' id='101' type-v2='text' w='100000' x='0' y='0'>
+              <formatted-text>
+                <run bold='true' fontcolor='#333333' fontsize='20'>Market context: card mix and small-merchant fees
+</run>
+                <run bold='false' fontcolor='#555555' fontsize='11'>Left: debit share of card purchase value on Australian-issued cards, monthly from August 2002 to September 2026 (RBA tables C1.1 and C2.1). Right: average cost of card acceptance for small merchants at each of 12 large acquirers, September 2026 quarter (RBA table C10). Public RBA data only, not KPay data. Analysis: Owen Tsai.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-style' value='none' />
+                <format attr='margin' value='6' />
+              </zone-style>
+            </zone>
+            <zone h='81111' id='102' param='horz' type-v2='layout-flow' w='100000' x='0' y='10000'>
+              <zone fixed-size='800' is-fixed='true' h='81111' id='103' param='vert' type-v2='layout-flow' w='50000' x='0' y='10000'>
+                <zone h='77333' id='104' name="Debit share trend" w='50000' x='0' y='10000'>
+                  <zone-style>
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-color' value='#e6e6e6' />
+                    <format attr='border-width' value='1' />
+                    <format attr='margin' value='6' />
+                    <format attr='padding' value='6' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='34' friendly-name='Color Legend' h='3778' id='105' is-fixed='true' leg-item-layout='horz' name="Debit share trend" pane-specification-id='0' param='[federated.0rbacardmix00000000000001].[none:series:nk]' show-title='false' type-v2='color' w='50000' x='0' y='87333'>
+                  <zone-style>
+                    <format attr='border-style' value='none' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='81111' id='106' name="Acquirer fees" w='50000' x='50000' y='10000'>
+                <zone-style>
+                  <format attr='border-style' value='solid' />
+                  <format attr='border-color' value='#e6e6e6' />
+                  <format attr='border-width' value='1' />
+                  <format attr='margin' value='6' />
+                  <format attr='padding' value='6' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='80' is-fixed='true' h='8889' id='107' type-v2='text' w='100000' x='0' y='91111'>
+              <formatted-text>
+                <run bold='true' fontcolor='#555555' fontsize='9'>Why it matters for the café: </run>
+                <run bold='false' fontcolor='#555555' fontsize='9'>the reform saves about 0.098 percentage points of card sales on this card mix, while fees across acquirers differ by up to 0.68 percentage points. Choosing the provider matters more than the reform saving. Debit share rose from 30.5% in August 2002 to 59.4% in September 2026 (12-month average 59.3%). Reference lines: median of 12 acquirers (1.025%) and the model's 1.4% single-rate plan.
+</run>
+                <run bold='false' fontcolor='#555555' fontsize='9'>Sources: RBA statistical tables C1.1, C2.1 and C10; RBA Review of Merchant Card Payment Costs and Surcharging, Conclusions Paper (March 2026). Public data only, not KPay data.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-style' value='none' />
+                <format attr='margin' value='6' />
+              </zone-style>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{FF244AE5-F497-5D1F-8438-C54E2659F076}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='dashboard' maximized='true' name="Cafe impact">
+      <viewpoints>
+        <viewpoint name="KPI net annual change">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI price rise needed">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI change per card order">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI saving passed on">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Scenario heatmap">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Sensitivity tornado">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{0EC93DB0-9BA8-5F2A-BDBC-B450EFB9EEE5}' />
+    </window>
+    <window class='dashboard' name="Market context">
+      <viewpoints>
+        <viewpoint name="Debit share trend">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Acquirer fees">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{6A136C6D-EB81-5864-AA0C-63BA257CA913}' />
+    </window>
+    <window class='worksheet' hidden='true' name="KPI net annual change">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{8E526EB9-6B50-51B5-AE65-302E78748B91}' />
+    </window>
+    <window class='worksheet' hidden='true' name="KPI price rise needed">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{875103B2-FE13-5C90-90BC-CC44E83CE7EC}' />
+    </window>
+    <window class='worksheet' hidden='true' name="KPI change per card order">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{0E4E7BD6-DCDB-5083-BBCE-BBAA1E9040AA}' />
+    </window>
+    <window class='worksheet' hidden='true' name="KPI saving passed on">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{24719B94-FFA2-567C-8CD7-ED22234A7F82}' />
+    </window>
+    <window class='worksheet' name="Scenario heatmap">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{FE5FAD01-B5C3-582A-8237-A773E3F43EB3}' />
+    </window>
+    <window class='worksheet' name="Sensitivity tornado">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{4F2F7F26-84D9-57DF-9A3C-2AE6B3D41E1C}' />
+    </window>
+    <window class='worksheet' name="Acquirer fees">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{D0DE7740-FD09-55D3-8504-423C3496A5A7}' />
+    </window>
+    <window class='worksheet' name="Debit share trend">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{706562A8-24DF-534B-A74B-5613033460B4}' />
+    </window>
+  </windows>
+</workbook>
