@@ -1,8 +1,8 @@
-# RBA card surcharge reform: a business analysis case study
+# RBA card surcharge reform: a self-directed business analyst practice project
 
 **Subtitle.** One regulatory change taken through the full business analysis cycle: stakeholders, requirements, process, data, model, dashboards and a one-page recommendation, all on public RBA data.
 
-**Intro.** On 1 October 2026 the Reserve Bank of Australia removed card surcharges on eftpos, Mastercard and Visa and cut interchange caps. This project asks how an SME payments provider's sales and partnership teams should respond, and answers it the way a business analyst would: frame the question, map who is affected, write testable requirements, build the data and the model, check the numbers twice, and hand the decision makers one page. The worked example is an illustrative small merchant, modelled on a Sydney café.
+**Intro.** On 1 October 2026 the Reserve Bank of Australia removed card surcharges on eftpos, Mastercard and Visa and cut interchange caps. This project asks how an SME payments provider's sales and partnership teams should respond, and answers it the way a business analyst would: frame the question, map who is affected, write testable requirements, build the data and the model, check the numbers twice, and hand the decision makers one page. The worked example is an illustrative small merchant, modelled on a Sydney café. It is a self-directed practice project: no company commissioned it, and it uses public data only.
 
 **Worked example naming.** First mention: "an illustrative small merchant, modelled on a Sydney café (A$500k turnover, 90% card sales, 1.4% single-rate plan, 1% surcharge before the ban, half of the interchange saving passed on)". After that: "the illustrative merchant". The project is about the reform and the provider's response; the merchant is the unit the numbers are worked on.
 

@@ -1,7 +1,7 @@
 # Memo: how an SME payments provider should respond to the card surcharge ban
 
 **To:** Sales and partnership leads, SME payments provider (written with KPay Australia in mind)
-**From:** Owen Tsai, Business Analyst portfolio project
+**From:** Owen Tsai, self-directed business analyst practice project
 **Date:** 1 December 2026
 **Data:** Public RBA data only (Conclusions Paper, March 2026; statistical tables C1.1, C2.1, C3, C10, C12 to September 2026). No KPay data is used.
 

@@ -1,4 +1,4 @@
-"""Build the Tableau workbook (.twb) for the RBA cafe card-cost case study.
+"""Build the Tableau workbook (.twb) for the RBA cafe card-cost practice project.
 
 Writes Tableau-ready CSV files to dashboards/tableau/data/ (long format where a
 chart needs it) and a workbook that connects to them with Tableau's text file

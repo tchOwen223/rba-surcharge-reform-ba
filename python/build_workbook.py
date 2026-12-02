@@ -118,7 +118,7 @@ wb.remove(wb.active)
 # ===================================================================== README
 ws = wb.create_sheet("README")
 title(ws, "RBA card-surcharge removal: card-cost model for an illustrative Sydney café",
-      f"Business analysis portfolio project · Public RBA data only (snapshot {SNAPSHOT}) · Not KPay data · Prepared by Owen · owentsai.me")
+      f"Self-directed business analyst practice project · Public RBA data only (snapshot {SNAPSHOT}) · Not KPay data · Prepared by Owen · owentsai.me")
 widths(ws, {"A": 34, "B": 100})
 r = 4
 ws.cell(r, 1, "Business question").font = H2; r += 1

@@ -1,6 +1,6 @@
-# RBA card surcharge reform: a business analysis case study
+# RBA card surcharge reform: a self-directed business analyst practice project
 
-A business analysis case study by **Owen Tsai** (Macquarie University). From 1 October 2026 the Reserve Bank of Australia removed card surcharges on eftpos, Mastercard and Visa and lowered interchange caps. The project takes one business question through the full analysis cycle: how should an SME payments provider's sales and partnership teams respond? The worked example is an illustrative small merchant, modelled on a Sydney café.
+A self-directed business analyst practice project by **Owen Tsai** (Macquarie University). No company commissioned it; I set the question and did the work to practise the full business analysis cycle on public data. From 1 October 2026 the Reserve Bank of Australia removed card surcharges on eftpos, Mastercard and Visa and lowered interchange caps. The project takes one business question through the full analysis cycle: how should an SME payments provider's sales and partnership teams respond? The worked example is an illustrative small merchant, modelled on a Sydney café.
 
 > **Data notice.** Everything here uses public data: the RBA's *Review of Merchant Card Payment Costs and Surcharging: Conclusions Paper* (March 2026) and RBA statistical tables C1.1, C2.1, C3, C10 and C12, frozen as a snapshot on 1 December 2026. No KPay data, and no data from any payments provider, is used. Not affiliated with KPay or the RBA.
 
@@ -54,7 +54,7 @@ Two dashboards and four charts in Tableau Desktop on the same numbers, with drop
 
 | Path | What it is |
 |---|---|
-| `docs/case_study.md` | The project as a business analysis case study: answer and the skills map with artefacts |
+| `docs/case_study.md` | Project overview: the answer and the skills map with artefacts |
 | `docs/memo.md` | One-page recommendation memo for sales and partnership leads |
 | `docs/pdf/` | The memo and the business analysis pack as A4 PDFs |
 | `docs/requirements.md` | Problem statement, stakeholders, business questions Q0 to Q4, requirements register with acceptance criteria, scope, data inventory |

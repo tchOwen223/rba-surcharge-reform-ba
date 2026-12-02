@@ -17,7 +17,7 @@ DOCS = ROOT / "docs"
 OUT = DOCS / "pdf"
 OUT.mkdir(exist_ok=True)
 
-FOOT = "Owen Tsai · RBA card surcharge reform: a business analysis case study · Public RBA data only. Not KPay data. Not affiliated with KPay or the RBA."
+FOOT = "Owen Tsai · RBA surcharge reform: a self-directed BA practice project · Public RBA data only. Not KPay data. Not affiliated with KPay or the RBA."
 
 
 def inline(t):
@@ -179,7 +179,7 @@ kpis = """<div class="kpis">
 <div class="kpi"><b>A$1,688</b><span>a year from a plan review to the median fee: 3.8 times the reform saving</span></div>
 </div>"""
 
-p1 = f"""<div class="kicker">Business analysis case study</div>
+p1 = f"""<div class="kicker">Self-directed business analyst practice project</div>
 <h1>RBA card surcharge reform</h1>
 <p class="sub">{inline(sub)}</p>
 <p>{inline(intro)}</p>
